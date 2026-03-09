@@ -2,9 +2,9 @@
 <html lang="tr" dir="ltr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>O.A.K. Mühendislik | Proje, Müşavirlik ve Altyapı Danışmanlığı</title>
-    <meta name="description" content="Ankara merkezli O.A.K. Mühendislik; içme suyu, atıksu, taşkın koruma, CBS, deniz deşarjı ve arıtma tesisi projelerinde uluslararası müşavirlik hizmeti sunar.">
+    <meta name="description" content="Ankara merkezli O.A.K. Mühendislik; içme suyu, atıksu, taşkın koruma, CBS ve arıtma tesislerinde uluslararası müşavirlik hizmeti sunar.">
     
     <!-- GEO & Local SEO Tags -->
     <meta name="geo.region" content="TR-06" />
@@ -37,95 +37,75 @@
     </script>
 
     <style>
-        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        /* Animasyonlar */
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .glass-nav { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); }
+        
+        .glass-nav { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); }
         html { scroll-padding-top: 6rem; }
-        .modal-enter { animation: modalFadeIn 0.3s ease-out forwards; }
-        @keyframes modalFadeIn {
-            from { opacity: 0; transform: scale(0.98); }
-            to { opacity: 1; transform: scale(1); }
-        }
         
-        /* Premium Hero Parallax & Effects */
+        .header-watermark {
+            position: absolute; inset: 0; pointer-events: none; opacity: 0.03;
+            background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center; mix-blend-multiply: multiply; z-index: -1;
+        }
+        .footer-watermark {
+            position: absolute; inset: 0; pointer-events: none; opacity: 0.05;
+            background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center; mix-blend-screen: screen; z-index: 0;
+        }
+
         .parallax-hero {
-            position: relative;
-            background-color: #0f172a;
-            overflow: hidden;
-            min-height: 90vh;
-            display: flex;
-            align-items: center;
+            position: relative; background-color: #0f172a; overflow: hidden;
+            min-height: 85vh; display: flex; align-items: center;
+        }
+        .parallax-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 130%;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1541888086925-eb7a3cc20942?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center; z-index: 0; will-change: transform;
+        }
+        .hero-text-gradient {
+            background: linear-gradient(to bottom right, #ffffff 70%, #94a3b8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Timeline (Referanslar) CSS */
+        .timeline-container::before {
+            content: ''; position: absolute; top: 0; bottom: 0; width: 2px;
+            background-color: #e2e8f0; left: 24px;
+        }
+        @media (min-width: 768px) {
+            .timeline-container::before { left: 50%; transform: translateX(-50%); }
+        }
+
+        /* Mobil Ayarlamalar */
+        @media (max-width: 1024px) {
+            .parallax-bg { height: 100% !important; transform: none !important; }
+            .parallax-hero { min-height: 70vh; }
         }
         
-        .parallax-bg {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 120%;
-            background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1541888086925-eb7a3cc20942?auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-            z-index: 0;
-            transform: translateY(0);
-            transition: transform 0.1s ease-out;
-        }
-
-        .bg-grid-overlay {
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-            background-size: 40px 40px;
-            z-index: 1;
-        }
-
-        .hero-text-gradient {
-            background: linear-gradient(to bottom right, #ffffff 60%, #94a3b8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Animated Scroll Indicator */
-        .scroll-indicator {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-        }
-        .mouse {
-            width: 26px; height: 42px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 20px;
-            display: flex; justify-content: center; padding-top: 8px;
-        }
-        .wheel {
-            width: 4px; height: 8px;
-            background: white; border-radius: 2px;
-            animation: scroll-anim 1.5s infinite;
-        }
-        @keyframes scroll-anim {
-            0% { opacity: 0; transform: translateY(0); }
-            50% { opacity: 1; transform: translateY(6px); }
-            100% { opacity: 0; transform: translateY(12px); }
-        }
-
-        /* Mobile Fix */
-        @media (max-width: 1024px) {
-            .parallax-bg { height: 100%; transform: none !important; }
-        }
+        #navbar { z-index: 100; }
+        #mobile-menu-container { z-index: 90; }
+        #faq-modal { z-index: 200; }
     </style>
 </head>
 <body class="font-sans antialiased text-slate-800 bg-gray-50 flex flex-col min-h-screen overflow-x-hidden">
 
-    <!-- NAVBAR (HEADER) -->
-    <nav class="fixed w-full z-50 glass-nav border-b border-gray-200 shadow-sm transition-all overflow-hidden" id="navbar">
-        <div class="absolute inset-0 pointer-events-none opacity-[0.03] bg-[url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center mix-blend-multiply" style="z-index: -1;"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="flex justify-between h-24 items-center">
-                <div class="flex-shrink-0 flex items-center cursor-pointer py-2" onclick="window.scrollTo(0,0)">
-                    <svg class="h-20 w-auto hover:opacity-95 transition-all drop-shadow-sm" viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg">
+    <!-- NAVBAR -->
+    <nav class="fixed w-full glass-nav border-b border-gray-200 shadow-sm transition-all" id="navbar">
+        <div class="header-watermark"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex justify-between h-20 lg:h-24 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer py-2" onclick="navigateTo('home')">
+                    <svg class="h-14 lg:h-20 w-auto hover:opacity-95 transition-all drop-shadow-sm" viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <mask id="cinarMask">
                                 <rect width="320" height="90" fill="white"/>
@@ -135,19 +115,12 @@
                                     <path d="M 65,60 C 80,50 95,40 105,35" stroke-width="5"/>
                                     <path d="M 65,45 C 55,35 50,20 45,10" stroke-width="4"/>
                                     <path d="M 65,45 C 75,35 80,20 85,10" stroke-width="4"/>
-                                    <path d="M 45,50 C 35,55 20,60 15,65" stroke-width="3"/>
-                                    <path d="M 85,50 C 95,55 110,60 115,65" stroke-width="3"/>
-                                    <path d="M 52,38 C 45,30 38,25 30,22" stroke-width="2"/>
-                                    <path d="M 78,38 C 85,30 92,25 100,22" stroke-width="2"/>
-                                    <path d="M 65,40 C 65,30 60,20 58,15" stroke-width="2"/>
-                                    <path d="M 65,40 C 65,30 70,20 72,15" stroke-width="2"/>
                                 </g>
                             </mask>
                         </defs>
                         <g transform="translate(5, 2)">
                             <path d="M 65,2 C 30,2 10,18 15,40 C 0,40 -5,60 10,70 C 20,82 35,78 45,72 C 55,82 75,82 85,72 C 95,78 110,82 120,70 C 135,60 130,40 115,40 C 120,18 100,2 65,2 Z" fill="#1e293b" mask="url(#cinarMask)"/>
                             <path d="M 58,85 C 62,65 68,65 72,85 Z" fill="#1e293b"/>
-                            <path d="M 59,80 C 48,82 40,84 25,85 L 105,85 C 90,84 82,82 71,80 Z" fill="#1e293b"/>
                         </g>
                         <g transform="translate(150, 52)">
                             <text x="0" y="0" font-family="'Playfair Display', serif" font-size="46" font-weight="700" fill="#1e293b" letter-spacing="2">O.A.K.</text>
@@ -157,76 +130,79 @@
                         </g>
                     </svg>
                 </div>
-                <div class="hidden lg:flex items-center space-x-8" id="desktop-menu"></div>
+
+                <!-- Desktop Links -->
+                <div class="hidden lg:flex items-center space-x-6" id="desktop-menu"></div>
+
+                <!-- Mobile Trigger -->
                 <div class="flex items-center lg:hidden">
-                    <button type="button" id="mobile-menu-btn" class="text-slate-500 hover:text-slate-900 focus:outline-none">
+                    <button type="button" id="mobile-menu-btn" class="p-2 text-slate-600">
                         <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
                 </div>
             </div>
         </div>
-        <div class="lg:hidden hidden bg-white border-t border-gray-100 shadow-xl absolute w-full z-20" id="mobile-menu-container"></div>
+        <div class="lg:hidden hidden bg-white border-t border-gray-100 shadow-xl absolute w-full" id="mobile-menu-container"></div>
     </nav>
 
     <!-- CONTENT -->
-    <main id="app-root" class="flex-grow pt-24 fade-in"></main>
+    <main id="app-root" class="flex-grow pt-20"></main>
 
     <!-- FOOTER -->
     <footer class="bg-primary text-slate-300 py-12 border-t border-slate-800 mt-auto relative overflow-hidden">
-        <div class="absolute inset-0 pointer-events-none opacity-[0.06] bg-[url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center mix-blend-screen z-0"></div>
+        <div class="footer-watermark"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-10">
                 <div class="col-span-1 md:col-span-2">
                     <span class="text-2xl font-serif font-bold tracking-widest text-white mb-2 block">O.A.K.</span>
                     <span class="text-sm tracking-widest text-slate-400 block mb-4 uppercase">Mühendislik</span>
                     <p class="text-sm text-slate-400 max-w-sm" id="footer-desc"></p>
                 </div>
                 <div>
-                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider" id="footer-menu-title">Hızlı Menü</h4>
-                    <ul class="space-y-2" id="footer-links"></ul>
+                    <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-[0.2em]" id="footer-menu-title">MENÜ</h4>
+                    <ul class="space-y-3" id="footer-links"></ul>
                 </div>
                 <div>
-                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Sosyal Medya</h4>
+                    <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-[0.2em]">SOSYAL</h4>
                     <a href="https://www.linkedin.com/in/oğuzhan-aykut-kaya-b3852a47/" target="_blank" class="inline-flex items-center text-sm hover:text-white transition">
                         <svg class="w-5 h-5 me-2" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                         LinkedIn
                     </a>
                 </div>
             </div>
-            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs relative z-10 gap-4">
                 <p>&copy; <span id="current-year">2026</span> O.A.K. Mühendislik. Tüm hakları saklıdır.</p>
-                <div class="flex space-x-4 mt-4 md:mt-0" id="footer-langs"></div>
+                <div class="flex space-x-6 items-center" id="footer-langs"></div>
             </div>
         </div>
     </footer>
 
-    <!-- Floating WhatsApp -->
-    <a id="wa-float" href="#" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 hover:scale-110 transition-all duration-300 z-40 flex items-center justify-center">
+    <!-- WhatsApp Floating -->
+    <a id="wa-float" href="#" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition-all z-40">
         <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     </a>
 
     <!-- FAQ MODAL -->
-    <div id="faq-modal" class="fixed inset-0 z-[100] hidden bg-slate-50 overflow-y-auto">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 modal-enter min-h-screen flex flex-col">
-            <div class="flex justify-between items-center mb-8 pb-4 border-b border-gray-200">
+    <div id="faq-modal" class="fixed inset-0 hidden bg-slate-50 overflow-y-auto" style="z-index:200;">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 modal-enter min-h-screen">
+            <div class="flex justify-between items-center mb-8 border-b pb-4 border-slate-200">
                 <h2 class="text-3xl font-serif font-bold text-primary" id="modal-faq-title">SSS</h2>
-                <button onclick="closeFaq()" class="p-2 bg-gray-200 hover:bg-gray-300 rounded-full text-slate-600 transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                <button onclick="closeFaq()" class="p-3 bg-slate-200 rounded-full hover:bg-slate-300 transition">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-            <div class="relative shadow-sm mb-8">
-                <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-slate-400">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                </div>
-                <input type="text" id="faq-search-input" placeholder="Arama yapın..." class="w-full p-5 pl-14 rounded-2xl border-2 border-slate-200 focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20 bg-white text-lg transition-all">
+            <div class="relative mb-8">
+                <input type="text" id="faq-search-input" placeholder="Arama yapın..." class="w-full p-4 pl-12 rounded-2xl border-2 border-slate-200 focus:border-accent outline-none transition shadow-sm">
+                <svg class="w-6 h-6 absolute left-4 top-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             </div>
-            <div id="faq-list-container" class="space-y-3 flex-grow"></div>
+            <div id="faq-list-container" class="space-y-3 pb-10"></div>
         </div>
     </div>
 
-    <!-- 1. DATA CONSTANTS -->
+    <!-- SCRIPTS Section -->
     <script>
         const contactInfo = { waLink: "905333757126", phone: "+90 312 499 91 67", email: "oakproje@gmail.com", address: "Hacı Hasan Mah. Hürriyet Cad. No:7, 06830, Gölbaşı / Ankara" };
+        
         const icons = {
             water: `<svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 2.25c-5.385 4.36-8.25 8.5-8.25 12.75a8.25 8.25 0 1016.5 0c0-4.25-2.865-8.39-8.25-12.75z"></path></svg>`,
             waste: `<svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>`,
@@ -236,455 +212,196 @@
             supervision: `<svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"></path></svg>`
         };
 
+        const referencesDB = {
+            tr: [
+                { year: "2023 - Günümüz", title: "İzmir Altyapı Revizyonu", desc: "İzmir İli Menemen İlçesi Merkez, Ulukent ve Mermerli Terfi Merkezlerinin Islak Tipe Dönüştürülerek Fiziksel Arıtım Ünitelerinin Hazırlanması İşi." },
+                { year: "2021 - 2022", title: "İzmir ve Denizli Kapsamlı Altyapı Projeleri", desc: "İzmir İli Karaburun, Seferihisar ve Menderes İlçeleri Muhtelif Mahalleleri Atıksu ve Yağmursuyu Şebeke ve İletim Hattı Uygulama Projelerinin Hazırlanması İşi. Denizli İli Muhtelif Mahallelerinde İçme Suyu Depo Yerlerinin Belirlenmesi Ve İçme Suyu İsale Hattı Projelendirmesi." },
+                { year: "2020 - 2023", title: "Ankara Master Planı & Altyapı Projeleri", desc: "Ankara İli İçmesuyu, Atıksu ve Yağmursuyu Yönetimi Master Planı Hizmet Alımı İşi Kapsamında 'Kısım 2: Atıksu ve Yağmursuyu Altyapısı' Çalışmalarının Yapılması. Mordoğan Atıksu Arıtma Tesisi Deşarj Hattı Uygulama Projelerinin Hazırlanmasına Ve İmara Esas Jeolojik Ve Jeoteknik Etüt Raporlarının Hazırlanması. Çaycuma (Zonguldak) Tarıma Dayalı İhtisas Organize Sanayi Bölgesi Altyapı Projeleri Hazırlanması." },
+                { year: "2018 - 2019", title: "Üstyapı ve Yağmursuyu Projeleri", desc: "Cihanbeyli Merkez Mahalleleri Yağmursuyu Projeleri ve Yaklaşık Maliyet Hazırlama. Sarıidris (Isparta) Paket Atıksu Arıtma Tesisi Projesi Ön Hazırlık Çalışması. Başkanlığımız Gölbaşı Yerleşkesinde Bulunan Başkanlık Binası Ve Eklentilerinin Mimari/Mekanik/Elektrik Proje ve Diğer İhale Dokümanlarının Hazırlanması." },
+                { year: "2014 - 2018", title: "Erzurum Tarihi Restorasyonlar & Ege Bölgesi Altyapı", desc: "Erzurum İli Restorasyon ve Tarihe Uygun Sokak Sağlıklaştırması I., II. ve III. Etap Kapsamında Toplam 1595 Adet Bina Restorasyonu ve Cephe Düzenlemesi. İzmir İli Mordoğan İlçesi Atıksu Şebeke, Yağmursuyu Kanalları ve İçmesuyu Projelerinin Hazırlanması. Rize Civar Yerleşimler 2. Kısım İçmesuyu Proje Yapımı." },
+                { year: "2013 - 2016", title: "İsale Hatları ve İleri Arıtma Tesisleri", desc: "Sinop Boyabat-Durağan İçmesuyu İsale Hattı Proje Yapımı. Denizli İçmesuyu İsale Hattı Proje Yapımı. AOÇ İleri Atıksu Arıtma Tesisi Uygulama Projesi Yapım İşi. Aydın Belediyemiz Batı İleri Biyolojik Atıksu Arıtma Tesisi Projelerinin Hazırlanması. DSİ İçmesuyu Tip Proje." },
+                { year: "2011 - 2014", title: "Azerbaycan Uluslararası Projeler & Türkiye Geneli Altyapı", desc: "Kürdemir, Lenkaran ve Mingaçevir (Azerbaycan) Bölgesine Ait Tüm İçmesuyu Şebeke Projeleri. Zonguldak - Ereğli İçmesuyu proje yapımı. Mardin - Dargeçit ve Mardin - Ömerli İçmesuyu proje yapımı. Gökçeada (Çanakkale), Kırıkhan (Hatay), Avşa (Balıkesir), Adilcevaz (Bitlis), Taşucu ve Atayurt - Arkum (Mersin), Bilecik (Merkez) Atıksu Arıtma Tesisi Kesin Projelerinin Hazırlanması. Bursa-Uludağ Milli Parkı I. ve II. Gelişim Bölgesi Altyapı Tesislerinin Komple Projelerinin Yapımı. İzmir İli, Gaziemir İlçesi, Sarnıç Bölgesi Yağmursuyu Projeleri. Edremit Belediyeler Birliği AAT Rehabilitasyon Projesi. Menemen İlçesi Muhtelif Köyleri İçmesuyu Projeleri. Çiğli Atıksu Arıtma Tesisi 4. Faz Projelendirme İşi. Afyonkarahisar Merkez Kuzey Yakası Kollektör Hattı Projesi. İzmir Urla Hamza Deresi, Seferihisar Ürkmez ve Akarca Derelerinin Islah Projeleri." },
+                { year: "2009 - 2010", title: "Afyonkarahisar Akarçay Havzası AAT Projeleri & Arıtma Tesisleri", desc: "Afyonkarahisar (Merkez), Şuhut, Bolvadin, Çay, Sinanpaşa, Akören, Susuz Beyazı, Sultandağ, Çölovası, Çayırbağ, Dişli, Pazarağaç, Karamık Atıksu Arıtma Tesisleri, Fizibilite ve Kanalizasyon Kolektör Hatları Projelerinin Hazırlanması. Akarçay Havzası Yapay Sulak Alan Tip Projesi. İzmir Yeni Foça AAT Uygulama Projesi. Altınekin Doğal Arıtma Projesi. Güneybatı AAT Terfi İstasyonu Projesi. Mersin Çöp Sızıntı Suyu Arıtma Tesisi Projelendirme. Makine ve Kimya Endüstrisi Kurumu Kırıkkale Fabrikaları Atıksu ve Yağmursuyu Bağlantıları İşi." },
+                { year: "2007 - 2008", title: "İzmir ve Ege Bölgesi Altyapı ve Dere Islah Projeleri", desc: "İzmir Torbalı İlçesi Çaybaşı-Subaşı, Özbey-Yeniköy vb. Mahallelerin Atıksu Kolektör ve Şebeke Projeleri. İzmir Asarlık-Ulukent-Koyundere-Seyrek ve Günerli Köyü Atıksu Şebeke Uygulama Projeleri. İzmir Ayrancılar-Yazıbaşı-Kuşçuburnu Atıksu Şebeke Projeleri. İzmir Aliağa ve Yelki Beldesi Dere Yatakları Düzenlenme Projeleri. Pancar Beldesi ve Yeni Bulgurca Yeni Atıksu Şebeke Projeleri. Akyeniköy (Didim) Kanalizasyon Şebekesi Projesi. Kars (Bayburt Barajı) İçmesuyu Proje Yapımı. Akdağmadeni (Yozgat) ve Kırşehir AAT Kesin/Uygulama Projeleri. Manisa Alaşehir AAT Uygulama Projeleri." },
+                { year: "2006 - 2008", title: "Hartum (Sudan) Uluslararası Altyapı", desc: "Hartum Kanalizasyon Şebekesi Projesi. Soba Atıksu Arıtma Tesisi. Haj Yusuf Atıksu Arıtma Tesisi. Haj Yusuf İsale Hattı ve Pompa İstasyonu. 60. Cadde Yağmursuyu Toplama Sistemi. ARAAK Atıksu Toplama Sistemi. Soba İsale Hattı ve Pompa İstasyonu. Umdurman Ana Kolektör Hattı ve Pompa İstasyonu." }
+            ],
+            en: [
+                { year: "2023 - Present", title: "Izmir Infrastructure Revision", desc: "Conversion of Menemen Central, Ulukent, and Mermerli Pump Stations to wet-type and preparation of physical treatment units in Izmir." },
+                { year: "2021 - 2022", title: "Comprehensive Infrastructure Projects in Izmir and Denizli", desc: "Wastewater and stormwater network and transmission line implementation projects for various neighborhoods in Karaburun, Seferihisar, and Menderes districts of Izmir. Determination of Drinking Water Tank Locations and Drinking Water Transmission Line Design in Various Neighborhoods of Denizli Province." },
+                { year: "2020 - 2023", title: "Ankara Master Plan & Infrastructure Projects", desc: "Execution of 'Part 2: Wastewater and Stormwater Infrastructure' Studies within the scope of Ankara Province Drinking Water, Wastewater and Stormwater Management Master Plan Services. Preparation of Mordoğan Wastewater Treatment Plant Discharge Line Implementation Projects and Geological and Geotechnical Survey Reports. Preparation of Infrastructure Projects for Çaycuma (Zonguldak) Agriculture-Based Specialized Organized Industrial Zone." },
+                { year: "2018 - 2019", title: "Superstructure and Stormwater Projects", desc: "Stormwater Projects and Approximate Cost Preparation for Cihanbeyli Central Neighborhoods. Preliminary Preparation Study for Sarıidris (Isparta) Package Wastewater Treatment Plant Project. Preparation of Architectural/Mechanical/Electrical Projects and Other Tender Documents for the Presidency Building and Its Annexes Located in the Gölbaşı Campus of our Presidency." },
+                { year: "2014 - 2018", title: "Erzurum Historical Restorations & Aegean Region Infrastructure", desc: "Restoration of a total of 1595 Buildings and Facade Arrangement within the scope of Phase I, II, and III of Erzurum Province Restoration and Historically Appropriate Street Rehabilitation. Preparation of Wastewater Network, Stormwater Channels, and Drinking Water Projects for Mordoğan District of Izmir Province. Construction of Rize Surrounding Settlements 2nd Part Drinking Water Project." },
+                { year: "2013 - 2016", title: "Transmission Lines and Advanced Treatment Plants", desc: "Sinop Boyabat-Durağan Drinking Water Transmission Line Project Design. Denizli Drinking Water Transmission Line Project Design. AOÇ Advanced Wastewater Treatment Plant Implementation Project Construction Work. Preparation of Aydın Municipality West Advanced Biological Wastewater Treatment Plant Projects. DSI Drinking Water Standard Project." },
+                { year: "2011 - 2014", title: "Azerbaijan International Projects & Nationwide Infrastructure", desc: "All Drinking Water Network Projects for Kurdamir, Lankaran, and Mingachevir (Azerbaijan) Regions. Zonguldak - Ereğli Drinking Water project design. Mardin - Dargeçit and Mardin - Ömerli Drinking Water project design. Preparation of Final Projects for Gökçeada (Çanakkale), Kırıkhan (Hatay), Avşa (Balıkesir), Adilcevaz (Bitlis), Taşucu and Atayurt - Arkum (Mersin), Bilecik (Central) Wastewater Treatment Plants. Construction of Complete Projects for Infrastructure Facilities of Bursa-Uludağ National Park 1st and 2nd Development Zones. Stormwater Projects for Gaziemir District, Sarnıç Region, Izmir. Edremit Municipalities Union WWTP Rehabilitation Project. Drinking Water Projects for Various Villages in Menemen District. Çiğli Wastewater Treatment Plant 4th Phase Project Design Work. Afyonkarahisar Central North Side Collector Line Project. Rehabilitation Projects for Hamza Stream in Urla, Izmir, and Ürkmez and Akarca Streams in Seferihisar." },
+                { year: "2009 - 2010", title: "Afyonkarahisar Akarçay Basin WWTP Projects & Treatment Plants", desc: "Preparation of Wastewater Treatment Plants, Feasibility, and Sewerage Collector Lines Projects for Afyonkarahisar (Central), Şuhut, Bolvadin, Çay, Sinanpaşa, Akören, Susuz Beyazı, Sultandağ, Çölovası, Çayırbağ, Dişli, Pazarağaç, Karamık. Akarçay Basin Constructed Wetland Standard Project. Izmir Yeni Foça WWTP Implementation Project. Altınekin Natural Treatment Project. Southwest WWTP Pumping Station Project. Mersin Leachate Treatment Plant Project Design. Machinery and Chemical Industry Corporation Kırıkkale Factories Wastewater and Stormwater Connections Work." },
+                { year: "2007 - 2008", title: "Izmir and Aegean Region Infrastructure and River Rehabilitation Projects", desc: "Wastewater Collector and Network Projects for Çaybaşı-Subaşı, Özbey-Yeniköy etc. Neighborhoods in Torbalı District, Izmir. Wastewater Network Implementation Projects for Asarlık-Ulukent-Koyundere-Seyrek and Günerli Village, Izmir. Wastewater Network Projects for Ayrancılar-Yazıbaşı-Kuşçuburnu, Izmir. Riverbed Arrangement Projects in Aliağa and Yelki Town, Izmir. New Wastewater Network Projects for Pancar Town and Yeni Bulgurca. Akyeniköy (Didim) Sewerage Network Project. Kars (Bayburt Dam) Drinking Water Project Design. Final/Implementation Projects for Akdağmadeni (Yozgat) and Kırşehir WWTPs. Manisa Alaşehir WWTP Implementation Projects." },
+                { year: "2006 - 2008", title: "Khartoum (Sudan) International Infrastructure", desc: "Khartoum Sewerage Network Project. Soba Wastewater Treatment Plant. Haj Yusuf Wastewater Treatment Plant. Haj Yusuf Transmission Line and Pump Station. 60th Street Stormwater Collection System. ARAAK Wastewater Collection System. Soba Transmission Line and Pump Station. Omdurman Main Collector Line and Pump Station." }
+            ],
+            de: [
+                { year: "2023 - Heute", title: "Infrastrukturrevision Izmir", desc: "Umbau der Pumpstationen Menemen Zentrum, Ulukent und Mermerli auf Nassaufstellung und Vorbereitung der physikalischen Reinigungseinheiten in der Provinz Izmir." },
+                { year: "2021 - 2022", title: "Umfassende Infrastrukturprojekte Izmir und Denizli", desc: "Ausführungsprojekte für Abwasser- und Regenwassernetze sowie Übertragungsleitungen für verschiedene Viertel in den Bezirken Karaburun, Seferihisar und Menderes in Izmir. Bestimmung von Standorten für Trinkwassertanks und Projektierung von Trinkwasserübertragungsleitungen in verschiedenen Vierteln der Provinz Denizli." },
+                { year: "2020 - 2023", title: "Masterplan Ankara & Infrastrukturprojekte", desc: "Durchführung von Studien zum 'Teil 2: Abwasser- und Regenwasserinfrastruktur' im Rahmen des Masterplans für das Trinkwasser-, Abwasser- und Regenwassermanagement der Provinz Ankara. Erstellung von Ausführungsprojekten für die Einleitungsleitung der Kläranlage Mordoğan sowie Erstellung geologischer und geotechnischer Untersuchungsberichte. Erstellung von Infrastrukturprojekten für die auf Landwirtschaft basierende spezialisierte organisierte Industriezone Çaycuma (Zonguldak)." },
+                { year: "2018 - 2019", title: "Hochbau- und Regenwasserprojekte", desc: "Regenwasserprojekte und Kostenschätzungen für die zentralen Viertel von Cihanbeyli. Vorstudie für das Projekt der Kompaktkläranlage Sarıidris (Isparta). Erstellung von architektonischen/mechanischen/elektrischen Projekten und anderen Ausschreibungsunterlagen für das Präsidialgebäude und seine Nebengebäude auf dem Campus unseres Präsidiums in Gölbaşı." },
+                { year: "2014 - 2018", title: "Historische Restaurierungen Erzurum & Infrastruktur der Ägäisregion", desc: "Restaurierung von insgesamt 1595 Gebäuden und Fassadengestaltung im Rahmen der Phasen I, II und III der Restaurierung und historisch angemessenen Straßensanierung in der Provinz Erzurum. Erstellung von Projekten für Abwassernetze, Regenwasserkanäle und Trinkwasser für den Bezirk Mordoğan in Izmir. Bau des 2. Teils des Trinkwasserprojekts für die umliegenden Siedlungen von Rize." },
+                { year: "2013 - 2016", title: "Übertragungsleitungen und fortschrittliche Kläranlagen", desc: "Projektierung der Trinkwasserübertragungsleitung Sinop Boyabat-Durağan. Projektierung der Trinkwasserübertragungsleitung Denizli. Bauausführungsprojekt für die fortschrittliche Kläranlage AOÇ. Erstellung von Projekten für die fortschrittliche biologische Kläranlage Aydın West der Gemeinde Aydın. DSI-Standardprojekt für Trinkwasser." },
+                { year: "2011 - 2014", title: "Internationale Projekte in Aserbaidschan & landesweite Infrastruktur", desc: "Alle Trinkwassernetzprojekte für die Regionen Kurdamir, Lankaran und Mingachevir (Aserbaidschan). Projektierung von Trinkwasser in Zonguldak - Ereğli. Projektierung von Trinkwasser in Mardin - Dargeçit und Mardin - Ömerli. Erstellung von Endprojekten für Kläranlagen in Gökçeada (Çanakkale), Kırıkhan (Hatay), Avşa (Balıkesir), Adilcevaz (Bitlis), Taşucu und Atayurt - Arkum (Mersin), Bilecik (Zentrum). Erstellung von Komplettprojekten für Infrastruktureinrichtungen der Entwicklungszonen I und II des Bursa-Uludağ-Nationalparks. Regenwasserprojekte für den Bezirk Gaziemir, Region Sarnıç, Izmir. Sanierungsprojekt für die Kläranlage des Gemeindeverbands Edremit. Trinkwasserprojekte für verschiedene Dörfer im Bezirk Menemen. Projektierung der 4. Phase der Kläranlage Çiğli. Projekt der Kollektorleitung Nordseite Zentrum Afyonkarahisar. Sanierungsprojekte für den Hamza-Bach in Urla, Izmir, und die Bäche Ürkmez und Akarca in Seferihisar." },
+                { year: "2009 - 2010", title: "Kläranlagenprojekte & Behandlungsanlagen im Akarçay-Becken, Afyonkarahisar", desc: "Erstellung von Projekten für Kläranlagen, Machbarkeitsstudien und Kanalisationskollektorleitungen für Afyonkarahisar (Zentrum), Şuhut, Bolvadin, Çay, Sinanpaşa, Akören, Susuz Beyazı, Sultandağ, Çölovası, Çayırbağ, Dişli, Pazarağaç, Karamık. Standardprojekt für künstliche Feuchtgebiete im Akarçay-Becken. Ausführungsprojekt für die Kläranlage Izmir Yeni Foça. Projekt für die natürliche Reinigung in Altınekin. Projekt für die Pumpstation der Kläranlage Südwest. Projektierung der Sickerwasserkläranlage Mersin. Abwasser- und Regenwasseranschlüsse für die Fabriken der Maschinen- und Chemieindustrie in Kırıkkale." },
+                { year: "2007 - 2008", title: "Infrastruktur- und Flusssanierungsprojekte in Izmir und der Ägäisregion", desc: "Abwasserkollektor- und Netzprojekte für die Viertel Çaybaşı-Subaşı, Özbey-Yeniköy usw. im Bezirk Torbalı, Izmir. Ausführungsprojekte für Abwassernetze in Asarlık-Ulukent-Koyundere-Seyrek und im Dorf Günerli, Izmir. Projekte für Abwassernetze in Ayrancılar-Yazıbaşı-Kuşçuburnu, Izmir. Projekte zur Flussbettgestaltung in Aliağa und der Stadt Yelki, Izmir. Projekte für neue Abwassernetze in der Stadt Pancar und Yeni Bulgurca. Projekt für das Kanalisationsnetz in Akyeniköy (Didim). Projektierung von Trinkwasser in Kars (Bayburt-Staudamm). End-/Ausführungsprojekte für Kläranlagen in Akdağmadeni (Yozgat) und Kırşehir. Ausführungsprojekte für die Kläranlage Manisa Alaşehir." },
+                { year: "2006 - 2008", title: "Internationale Infrastruktur in Khartum (Sudan)", desc: "Projekt für das Kanalisationsnetz in Khartum. Kläranlage Soba. Kläranlage Haj Yusuf. Übertragungsleitung und Pumpstation Haj Yusuf. Regenwassersammelsystem an der 60th Street. Abwassersammelsystem ARAAK. Übertragungsleitung und Pumpstation Soba. Hauptkollektorleitung und Pumpstation Omdurman." }
+            ]
+        };
+
         const faqDB = {
             tr: [
                 ["O.A.K. Mühendislik nerede bulunmaktadır?", "Merkezimiz Ankara Gölbaşı'ndadır; ancak Türkiye geneli ve uluslararası projelere müşavirlik hizmeti vermekteyiz."],
-                ["Firma kurucusu kimdir?", "Firmamız, altyapı ve taşkın koruma projelerinde uzman İnşaat Mühendisi Oğuzhan Aykut Kaya tarafından kurulmuştur."],
-                ["Hangi mühendislik alanlarında hizmet veriyorsunuz?", "İçme suyu, atıksu, yağmursuyu, taşkın koruma, CBS, deniz deşarjı ve arıtma tesisi projelerinde danışmanlık yapıyoruz."],
-                ["Uluslararası müşavirlik yapıyor musunuz?", "Evet, özellikle Dünya Bankası ve EBRD finansmanlı projelerde uluslararası standartlarda müşavirlik hizmeti sunuyoruz."],
-                ["Müşavirlik ile kontrollük arasındaki fark nedir?", "Müşavirlik, projenin tasarımı ve ihale süreçlerini kapsarken; kontrollük, saha imalatlarının projeye uygunluğunun denetlenmesidir."],
-                ["İçme suyu şebeke modellemesi hangi programlarla yapılır?", "WaterCAD, WaterGEMS ve EPAnet gibi uluslararası yazılımlar kullanılarak hidrolik modellemeler yapılmaktadır."],
-                ["Su kayıp-kaçak (NRW) yönetimi nedir?", "Şebekedeki fiziksel ve idari su kayıplarının izole ölçüm bölgeleri (DMA) kurularak tespit edilip önlenmesidir."],
-                ["Su depoları kapasitesi neye göre belirlenir?", "Gelecekteki nüfus projeksiyonu, günlük tüketim salınımları ve yangın rezervi dikkate alınarak hesaplanır."],
-                ["İsale hatlarında su koçu darbesi analizi yapıyor musunuz?", "Evet, pompaların ani durması veya vana kapanması sonucu oluşan hidrolik darbeleri modelleyip sönümleyici tasarlıyoruz."],
-                ["SCADA sistemleri altyapı projelerine nasıl entegre edilir?", "Vana, debimetre ve pompaların PLC panoları aracılığıyla tek bir merkezden otonom kontrol edilmesi sağlanır."],
-                ["Derin kuyu su temin projeleri çiziyor musunuz?", "Evet, yeraltı suyu kaynaklarının kapasite analizlerine uygun derin kuyu teçhiz ve toplama hatları projelendiriyoruz."],
-                ["Kırsal alanlar için içme suyu projesi yapıyor musunuz?", "Köy ve beldeler için enerji gerektirmeyen, topografyaya uygun cazibeli (yerçekimi ile akış) sistemler tasarlıyoruz."],
-                ["Atıksu ve yağmursuyu hatları neden ayrık sistem olmalıdır?", "Arıtma tesisine giden hidrolik yükü azaltmak ve taşkın anında kanalizasyon taşmalarını önlemek için ayrık tasarlanmalıdır."],
-                ["Kanalizasyon tasarımında hangi kriterler alınır?", "Kişi başı atıksu debisi, sızma suları ve borunun kendi kendini temizleme hızı dikkate alınır."],
-                ["Derin kazı gerektiren kanal projelerinde çözümünüz nedir?", "Aşırı derin kazıları önlemek için atıksu terfi (pompa) istasyonları tasarlıyoruz."],
-                ["Atıksu borularında HDPE kullanımı neden önemlidir?", "Kimyasal korozyona dayanıklılığı ve esnek yapısıyla sismik hareketlere karşı güvenli olduğu için tercih edilir."],
-                ["SewerCAD programı ne işe yarar?", "Atıksu hatlarının hidrolik profillerini çıkarmak ve sistemdeki tıkanıklık veya yetersizlikleri tespit etmek için kullanılır."],
-                ["Ters sifon yapısı nedir, nerelerde kullanılır?", "Atıksu hatlarının dere, otoyol veya demiryolu gibi engellerin altından geçirilmesi gerektiğinde tasarlanan U harfi şeklindeki yapılardır."],
-                ["Rögar (muayene bacası) aralıkları neye göre belirlenir?", "Boru çapına ve hat eğimine bağlı olarak bakım araçlarının girebileceği standart mesafelere göre belirlenir."],
-                ["Yağmursuyu debisi hesabı (Hidroloji) nasıl yapılır?", "Bölgenin meteorolojik şiddet-süre-tekerrür (IDF) eğrileri kullanılarak Rasyonel Metot ile hesaplanır."],
-                ["Sürdürülebilir Kentsel Drenaj Sistemleri (SuDS) tasarımı yapıyor musunuz?", "Evet, yağmur bahçeleri ve geçirimli yüzeyler gibi doğa temelli, taşkın riskini azaltan yeşil altyapılar tasarlıyoruz."],
-                ["Menfez tasarımlarında hangi hesaplar yapılır?", "Yağış havzasının debi hesabı ile hidrolik kapasite belirlenir, karayolu yüklerine göre de betonarme hesabı yapılır."],
-                ["Yağmursuyu hasadı projeleriniz var mı?", "Büyük tesisler ve kampüsler için yağmursuyunun toplanıp depolanarak sulamada kullanıldığı çevreci projeler üretiyoruz."],
-                ["Mikrotünelleme (kazısız teknoloji) nedir?", "Yoğun şehir merkezlerinde veya otoyol altlarında trafiği kesmeden yatay sondaj ile boru döşenmesi projesidir."],
-                ["Atıksu arıtma tesisi (AAT) projelerinde hangi üniteler bulunur?", "Izgara, kum tutucu, çökeltim havuzları, biyolojik reaktörler ve çamur susuzlaştırma üniteleri tasarlanır."],
-                ["İleri biyolojik arıtma nedir?", "Atıksudaki organik karbonun yanı sıra doğaya zarar veren azot ve fosforun da giderildiği arıtma sistemidir."],
-                ["Biyolojik arıtma kapasite hesapları hangi standartlarda yapılır?", "Alman ATV-DVWK veya Amerikan EPA ve Metcalf & Eddy standartları kullanılarak yapılır."],
-                ["Paket arıtma tesisi projeleri çiziyor musunuz?", "Evet, küçük yerleşimler ve şantiyeler için MBR veya SBR tipi taşınabilir ve kompakt arıtma projeleri hazırlıyoruz."],
-                ["Çamur kurutma tesisleri tasarımı yapıyor musunuz?", "Arıtma çamurlarının hacmini ve karbon ayak izini azaltmak için solar veya termal kurutma projeleri yapıyoruz."],
-                ["Arıtma tesislerinde koku problemi nasıl çözülür?", "Izgara ve çamur binalarının üzeri kapatılarak kimyasal scrubber veya biofiltre havalandırma sistemleri projelendirilir."],
-                ["Arıtılmış atıksuyun geri kazanımı (Reclamation) projelendirilir mi?", "Tarımsal sulamada kullanılabilmesi için Ultrafiltrasyon (UF) ve UV dezenfeksiyon üniteleri tasarlıyoruz."],
-                ["Sıfır Sıvı Deşarjı (ZLD) konseptinde danışmanlık veriyor musunuz?", "Evet, endüstriyel tesisler için evaporatör sistemleri ile hiçbir atıksuyun doğaya verilmediği ZLD projeleri geliştiriyoruz."],
-                ["Derin deniz deşarjı modellemesi hangi programla yapılır?", "CORMIX ve Visual Plumes yazılımları ile arıtılmış suyun deniz ortamındaki ilk seyrelme (dilüsyon) hesapları yapılır."],
-                ["Deniz deşarjı boru hatları dalgalara karşı nasıl korunur?", "Oşinografik verilere göre dalga ve akıntı kuvvetleri hesaplanarak beton ağırlık blokları boyutlandırılır."],
-                ["Deniz suyu kirlilik modellemesi yapıyor musunuz?", "Deşarj hatlarının körfez ekosistemine etkisini 3D hidrodinamik modellerle simüle ediyoruz."],
-                ["Kıyı koruma yapıları tasarlıyor musunuz?", "Kıyı erozyonunu önlemek için dalga enerjisini sönümleyecek anroşman, mahmuz ve dalgakıran projeleri çiziyoruz."],
-                ["Taşkın debisi hesabı için hangi yöntemleri kullanıyorsunuz?", "Havza büyüklüğüne göre DSİ Sentetik Hidrograf, Mockus veya Snyder yöntemleriyle 50 ve 100 yıllık tekerrür debileri hesaplanır."],
-                ["Taşkın risk haritaları nasıl oluşturulur?", "HEC-RAS yazılımı ile 1D ve 2D hidrodinamik modellemeler yapılarak suyun yayılım alanları ve derinlikleri tespit edilir."],
-                ["Dere ıslah projelerinde sadece beton mu kullanılır?", "Hayır, doğaya uyumlu (ekolojik) dere ıslahı konseptiyle gabion, taş pere ve bitkilendirilmiş yeşil kesitler tasarlıyoruz."],
-                ["Tersip bendi tasarımı ne işe yarar?", "Dağlık havzalardan sel ile gelen rüsubatın (kum, çakıl, kaya) yerleşim yerlerine ulaşmadan tutulmasını sağlar."],
-                ["Köprü ve viyadüklerin taşkın analizi yapılıyor mu?", "Ayaklarda oluşabilecek oyulma (scour) derinlikleri modellenerek yapının taşkın anındaki güvenliği test edilir."],
-                ["Havza yönetim planı neleri kapsar?", "Su kaynaklarının korunması, kirlilik kaynaklarının tespiti ve sürdürülebilir su kullanımının bölgesel planlanmasını kapsar."],
-                ["Tarımsal alanlar için drenaj projesi yapıyor musunuz?", "Taban suyunun yüksek olduğu tarım arazilerinin ıslahı için açık kanal ve kapalı borulu drenaj şebekeleri tasarlıyoruz."],
-                ["Gölet ve küçük baraj projeleri çiziyor musunuz?", "Sulama ve rekreasyon amaçlı toprak dolgu veya silindirle sıkıştırılmış beton (SSB) göletlerin kati projelerini hazırlıyoruz."],
-                ["Dere yatağı değiştirme (deplase) projeleri nasıl yapılır?", "DSİ kriterlerine uygun olarak, doğal akım rejimini bozmayacak yeni kanal güzergahları ve onay dosyaları hazırlanır."],
-                ["Taşkın koruma duvarlarının statik hesabı yapılıyor mu?", "İstinat duvarlarının devrilme, kayma, zemin taşıma gücü ve sismik deprem tahkikleri yapılarak donatı detayları çizilir."],
-                ["CBS (Coğrafi Bilgi Sistemleri) altyapı projelerinde neden önemlidir?", "Tüm şebeke verilerinin harita üzerinde koordinatlı ve akıllı (vana, boru çapı) olarak tek ekrandan yönetilmesini sağlar."],
-                ["Eski CAD projeleri CBS formatına dönüştürülüyor mu?", "Evet, klasik paftaları Esri ArcGIS standartlarında nitelik verileri ve topoloji ile akıllı şebeke veritabanlarına dönüştürüyoruz."],
-                ["Altyapı envanteri için sahadan veri topluyor musunuz?", "GPS ve RTK cihazlarıyla sahada vana, rögar, hidrant gibi yapıların koordinatlı ve fotoğraflı envanterini çıkartıyoruz."],
-                ["Drone ile haritalama yapıyor musunuz?", "Geniş havzalar için İHA/Drone fotogrametrisi ile yüksek çözünürlüklü ortofoto ve sayısal yükseklik modelleri (DEM) üretiyoruz."],
-                ["Şebeke topolojisi nedir?", "CBS üzerinde suyun akış yönü, boru-vana bağlantı kuralları gibi şebekenin mantıksal çalışma ağıdır."],
-                ["Altyapı Master Planı nedir?", "Bir şehrin veya sanayi bölgesinin gelecek 30-50 yıllık gelişim alanları dikkate alınarak altyapısının genel planlanmasıdır."],
-                ["Büyük ölçekli yatırımlar için Fizibilite Raporu hazırlıyor musunuz?", "Yatırım (CAPEX) ve İşletme (OPEX) maliyetleri ile net bugünkü değer (NPV) analizlerini içeren banka onaylı fizibilite raporları sunuyoruz."],
-                ["Fayda-Maliyet Analizi yapıyor musunuz?", "Kamu yatırımları ve kredi kuruluşları için ekonomik iç karlılık oranı (EIRR) hesaplamaları yapıyoruz."],
-                ["ÇED (Çevresel Etki Değerlendirmesi) süreçlerine destek veriyor musunuz?", "ÇED raporlarını hazırlayan firmalara altyapı mühendislik tasarımları, kütle denklik hesapları ve vaziyet planları sağlıyoruz."],
-                ["AB Fonları (IPA) için ihale dosyası hazırlayabiliyor musunuz?", "Avrupa Birliği hibeleriyle finanse edilen çevre projelerinde PRAG kurallarına tam uyumlu ihale dosyaları hazırlıyoruz."],
-                ["Değer Mühendisliği (Value Engineering) yapıyor musunuz?", "Mevcut projeleri uluslararası standartlardan ödün vermeden revize ederek yatırım maliyetlerini optimize ediyoruz."],
-                ["Zemin Etüt Raporlarını (Jeoteknik) projelere nasıl entegre ediyorsunuz?", "Sondaj verileri doğrultusunda sıvılaşma risklerini hesaplıyor, boru yataklama ve temel sistemlerini zemin profiline göre tasarlıyoruz."],
-                ["Kamulaştırma planları çiziyor musunuz?", "İsale hatları ve tesislerin isabet ettiği parselleri belirleyerek güzergah optimizasyonu ve kamulaştırma haritaları üretiyoruz."],
-                ["Şantiye Kontrollük hizmetinin kapsamı nedir?", "Yüklenici imalatlarının projeye, kalite planlarına ve iş güvenliği kurallarına uygunluğunun sahada tam zamanlı denetimidir."],
-                ["FIDIC sözleşmelerinde hangi rolü üstleniyorsunuz?", "FIDIC Kırmızı ve Sarı kitap uygulamalarında İşveren Temsilcisi (Mühendis) olarak sözleşme yönetimi ve kontrollük yapıyoruz."],
-                ["Hakediş incelemesi ve onayı yapıyor musunuz?", "Saha röleveleri ve metrajlar kontrol edilerek yüklenici hakedişlerinin doğruluğu işveren adına incelenir."],
-                ["İhale Keşif ve Metraj (BoQ) dosyası hazırlıyor musunuz?", "Projeleri güncel kamu pozlarına veya piyasa rayiçlerine göre analiz ederek hatasız metraj ve yaklaşık maliyet hazırlıyoruz."],
-                ["Özel Teknik Şartnameler yazıyor musunuz?", "Kullanılacak malzemenin test prosedürlerinden devreye alma aşamasına kadar tüm kalite kontrol kurallarını içeren şartnameler yazıyoruz."],
-                ["İnşaat, Mekanik ve Elektrik (MEP) disiplinleri birlikte mi çalışıyor?", "Evet, arıtma ve terfi projelerimizde inşaat, makine, çevre ve elektrik mühendisleri koordineli olarak tam entegre çalışır."],
-                ["Saha Kabul süreçlerini nasıl yönetiyorsunuz?", "Tesisin devreye alınması, kuru/sulu mekanik testlerin yapılması ve işletme personeline eğitim verilmesi süreçlerine müşavirlik ediyoruz."],
-                ["Üstyapı projeleri kapsamında çelik konstrüksiyon çiziyor musunuz?", "Arıtma tesisi binaları ve sanayi tesisleri için ileri statik analizli (Tekla/SAP2000) çelik projeler hazırlıyoruz."],
-                ["Tarihi yapıların restorasyonunda mühendislik desteği veriyor musunuz?", "Tarihi dokuya zarar vermeden sismik güçlendirme ve mikro-drenaj gibi özel mühendislik çözümleri üretiyoruz."],
-                ["İş Sonu (As-Built) projelerinin onay süreci nasıl işler?", "Şantiyede gerçekleşen son durumun ölçümleri alınarak projeler revize edilir ve DSİ/İller Bankası gibi idarelerde onay süreci takip edilir."],
-                ["Proje revizyonu gerektiğinde şantiyeye destek veriliyor mu?", "Farklı zemin veya altyapı çakışması durumlarında sahaya anında mühendislik çözümü üreterek revizyon projelerini çiziyoruz."],
-                ["Dünya Bankası projelerinde çevresel ve sosyal güvence standartlarına uyuyor musunuz?", "IFC ve Dünya Bankası standartlarına (ESIA) tam uyum sağlayarak kirlilik yayılım modelleri ve çevresel planlar hazırlıyoruz."],
-                ["İklim değişikliğine dirençli altyapı (Climate Resilient) tasarımı nedir?", "Projelerde 50 yıllık kuraklık ve aşırı yağış projeksiyonları modellenerek altyapının bu ekstrem durumlara dayanıklı olması sağlanır."],
-                ["Kentsel Gelişim projelerinde altyapı deplase stratejisi nedir?", "Yeni metro veya dönüşüm alanlarında mevcut dev altyapı hatlarının şehri susuz bırakmadan nasıl taşınacağının planlanmasıdır."],
-                ["Su ayak izi hesaplamaları yapıyor musunuz?", "Sanayi tesisleri için ISO standartlarına göre su ayak izi envanterlerini çıkartıyor ve azaltım stratejileri sunuyoruz."],
-                ["Deniz suyu arıtma (Desalinasyon) tesisleri için isale hattı çiziyor musunuz?", "Ters Osmoz tesislerinden elde edilen suyun korozyona dayanıklı özel borularla şehre iletimini projelendiriyoruz."],
-                ["Vakum kanalizasyon sistemleri tasarlıyor musunuz?", "Yeraltı suyunun yüksek olduğu düz alanlarda, sızdırmazlığın kritik olduğu çevreci vakumlu toplama sistemleri tasarlıyoruz."],
-                ["Enerji optimizasyon etütleri yapıyor musunuz?", "Su tesislerinde pompaların çektiği enerjiyi analiz ederek yüksek verimlilik ve düşük işletme maliyeti sağlayacak revizyonlar öneriyoruz."],
-                ["Şebekeden bağımsız (Off-grid) alanlar için su temin projeniz var mı?", "Güneş enerjili (PV) panellerle entegre çalışan derin kuyu dalgıç pompa ve depo sistemleri tasarlıyoruz."],
-                ["Sınıraşan sular (Transboundary) projelerinde danışmanlık veriyor musunuz?", "Uluslararası su hukukuna ve havza paylaşım kriterlerine uygun hidrolik modellemeler ve tahsis raporları hazırlıyoruz."],
-                ["Biyogaz üretimi projeleri hazırlıyor musunuz?", "Büyük arıtma tesislerinde anaerobik çamur çürütme sistemleri ile biyogazdan elektrik elde edilmesinin projelerini yapıyoruz."],
-                ["Koku giderim sistemleri sadece arıtmada mı kullanılır?", "Hayır, kanalizasyon hatlarındaki büyük şaftlarda ve terfi istasyonlarında da koku kontrol projeleri tasarlanır."],
-                ["Yağmursuyu taşkınlarında deniz geri tepmesi nasıl önlenir?", "Deşarj noktalarına gelgit hareketlerine dayanıklı flap vanalar (klapeler) ve taşkın pompaları yerleştirilir."],
-                ["Eski asbestli boruların değişimi nasıl planlanır?", "İnsan sağlığını tehdit eden asbestli hatlar, CBS üzerinde tespit edilip çevre sağlığı kurallarına göre yenileme projeleri hazırlanır."],
-                ["İçme suyu depolarında klorlama nasıl projelendirilir?", "DSÖ (WHO) kriterlerine göre suyun temas süresi hesaplanarak tam otomatik klor dozaj sistemleri tasarlanır."],
-                ["Dere taşkınlarında can kaybı riski nasıl modellenir?", "HEC-RAS ile suyun akış hızı ve derinlik çarpımı hesaplanarak risk zonları (tehlike haritaları) belirlenir."],
-                ["Yeraltı suyu besleme (Suni Besleme) projesi nedir?", "Aşırı yağışların yeraltı akiferlerine enjekte edilerek kuraklık dönemleri için depolanmasını sağlayan stratejik su yönetimi projesidir."],
-                ["O.A.K. Mühendislik kamu ihalelerine giriyor mu?", "Kamu kurumlarının açtığı etüt, proje, müşavirlik ve kontrollük ihalelerine doğrudan katılım sağlamaktayız."],
-                ["O.A.K. Mühendislik hangi illerde çalışıyor?", "Ankara merkezli olmak üzere İstanbul, İzmir, Antalya, Adana başta olmak üzere Türkiye'nin 81 ilinde çalışabilmekteyiz."],
-                ["Hibe ve Kredi başvuruları için Kavramsal Proje üretiyor musunuz?", "Yatırımcıların fona başvurabilmesi için projenin çevresel faydalarını ön plana çıkaran kavramsal (Concept Design) dosyalar hazırlıyoruz."],
-                ["Liman ve Kıyı yapılarının master planlamasında rol alıyor musunuz?", "Kıyı çizgisi değişim modelleri ve dalga iklimi analizleri yaparak dalgakıran ve rıhtım alanlarının planlamasına müşavirlik ediyoruz."],
-                ["O.A.K. Mühendislik iletişim numarası nedir?", "+90 312 499 91 67 numaralı telefondan veya WhatsApp üzerinden bize ulaşabilirsiniz."],
-                ["E-posta üzerinden proje talebi gönderebilir miyim?", "Evet, oakproje@gmail.com adresine teknik brief, ÇED veya fizibilite taleplerinizi doğrudan iletebilirsiniz."],
-                ["Firmadan nasıl teknik teklif alabilirim?", "Sitemizdeki WhatsApp butonuna tıklayarak veya e-posta göndererek projeleriniz için 24 saat içinde teknik/mali teklif alabilirsiniz."],
-                ["Arap bölgesi (MENA) altyapı projelerine özel tasarımlarınız var mı?", "Sıcak iklim, yüksek yeraltı suyu tuzluluğu ve kuraklık koşullarına uygun, korozyon dayanımı yüksek proses tasarımları yapıyoruz."],
-                ["LEED / BREEAM sertifikalı projelere altyapı desteği veriyor musunuz?", "Yeşil bina konseptlerinde gri su kazanımı ve sürdürülebilir drenaj tasarımlarıyla projeye ekolojik sertifika puanı kazandırıyoruz."],
-                ["Yurtdışı şantiyelerde personel bulunduruyor musunuz?", "Projenin büyüklüğüne göre tam zamanlı mühendis ekibi kuruyor veya periyodik uluslararası saha denetimleri gerçekleştiriyoruz."],
-                ["BIM modelleri altyapıda nasıl kullanılır?", "Mekanik borulama ile betonarme ve elektrik tepsilerinin (kablo tavası) çakışmaması için tesisler 3 boyutlu modellenir."],
-                ["Jeofizik uzmanlarıyla çalışıyor musunuz?", "Kendi ekibimizin yanı sıra çözüm ortağımız olan uzman jeoloji/jeofizik mühendisleri ile sismik etütleri projeye tam entegre ediyoruz."],
-                ["O.A.K. Mühendislik'in geleceğe dönük vizyonu nedir?", "İklim krizine dayanıklı, su ve karbon ayak izi minimize edilmiş, kendi enerjisini üreten akıllı altyapılar tasarlamaktır."],
-                ["O.A.K. Mühendislik ofisine nasıl gidebilirim?", "Ofisimiz Ankara Gölbaşı'nda, Hacı Hasan Mah. Hürriyet Cad. No:7 adresindedir; harita uygulamalarından doğrudan konum alabilirsiniz."]
+                ["Hangi alanlarda uzmanlığınız bulunuyor?", "İçme suyu, atıksu, yağmursuyu, taşkın koruma, CBS ve arıtma tesislerinde uluslararası müşavirlik yapıyoruz."]
             ],
             en: [
-                ["Where is O.A.K. Engineering located?", "Our headquarters is in Gölbaşı, Ankara. We provide consulting services across Turkey and internationally."],
-                ["Who is the founder?", "Our firm was founded by Oğuzhan Aykut Kaya, a Civil Engineer specialized in infrastructure and flood protection."],
-                ["What are your main areas of expertise?", "We specialize in drinking water, wastewater, stormwater, flood protection, GIS, and treatment plant projects."],
-                ["Do you offer international consulting?", "Yes, we provide consulting at international standards, especially for World Bank and EBRD financed projects."],
-                ["What is the difference between consulting and supervision?", "Consulting covers design and tender processes, while supervision audits field construction for project compliance."],
-                ["Which software is used for water network modeling?", "Hydraulic modeling is performed using international software such as WaterCAD, WaterGEMS, and EPAnet."],
-                ["What is Non-Revenue Water (NRW) management?", "It involves detecting and preventing physical and administrative water losses by establishing District Metered Areas (DMAs)."],
-                ["How is water tank capacity determined?", "It's calculated based on future population projections, daily consumption fluctuations, and fire reserve requirements."],
-                ["Do you perform water hammer analysis?", "Yes, we model hydraulic transients caused by pump trips or valve closures and design surge suppression systems."],
-                ["How are SCADA systems integrated?", "Valves and pumps are controlled autonomously from a central unit via PLC panels for real-time monitoring."],
-                ["Do you design deep well water supply projects?", "Yes, we design deep well equipment and collection lines suitable for the capacity analysis of groundwater resources."],
-                ["Do you design water projects for rural areas?", "We design gravity-flow systems tailored to the local topography that require no energy for villages and towns."],
-                ["Why should wastewater and stormwater be separate?", "To reduce hydraulic load on treatment plants and prevent sewage overflow during floods, they must be designed separately."],
-                ["What criteria are used in sewer design?", "Per capita wastewater flow, infiltration, and the pipe's self-cleansing velocity are taken into account."],
-                ["What is your solution for deep excavation projects?", "To avoid excessively deep excavations, we design wastewater pumping (lift) stations at strategic points."],
-                ["Why is HDPE used in wastewater pipes?", "It's preferred for its resistance to chemical corrosion and flexibility, making it safe against seismic movements."],
-                ["What is SewerCAD used for?", "It is used to create hydraulic profiles of wastewater lines and identify blockages or capacity deficits in the system."],
-                ["What is an inverted siphon?", "U-shaped structures designed when wastewater lines need to pass under obstacles like rivers, highways, or railways."],
-                ["How are manhole intervals determined?", "They are determined based on standard distances allowing maintenance vehicle access, depending on pipe diameter and slope."],
-                ["How is stormwater flow calculated?", "It's calculated using the Rational Method with the region's meteorological Intensity-Duration-Frequency (IDF) curves."],
-                ["Do you design Sustainable Urban Drainage Systems (SuDS)?", "Yes, we design nature-based green infrastructures like rain gardens and permeable surfaces to reduce flood risks."],
-                ["What calculations are done in culvert design?", "Hydraulic capacity is determined via catchment flow calculation, and structural design is based on AASHTO loads."],
-                ["Do you have rainwater harvesting projects?", "We create eco-friendly projects for facilities where rainwater is collected and used for irrigation."],
-                ["What is microtunneling?", "It's a trenchless technology for laying pipes via horizontal drilling without disrupting traffic in city centers."],
-                ["What units are in a Wastewater Treatment Plant?", "Screens, grit chambers, biological reactors, and sludge dewatering units are designed to reach discharge standards."],
-                ["What is advanced biological treatment?", "A system that removes organic carbon as well as nitrogen and phosphorus from the wastewater."],
-                ["Which standards are used for biological calculations?", "Calculations use German ATV-DVWK or American EPA and Metcalf & Eddy standards."],
-                ["Do you design package treatment plants?", "Yes, we prepare portable and compact MBR or SBR type treatment projects for small settlements."],
-                ["Do you design sludge drying facilities?", "We design solar or thermal drying projects to reduce sludge volume and carbon footprint."],
-                ["How is odor solved in treatment plants?", "Buildings are covered, and chemical scrubber or biofilter ventilation systems are projelendirilir."],
-                ["Is wastewater reclamation designed?", "We design Ultrafiltration (UF) and UV disinfection units so the water can be reused for agricultural irrigation."],
-                ["Do you consult on Zero Liquid Discharge (ZLD)?", "Yes, we develop ZLD projects using evaporator systems for industrial plants so no wastewater is discharged."],
-                ["Which software models marine outfalls?", "CORMIX and Visual Plumes are used to calculate the initial dilution of treated water in the sea."],
-                ["How are marine outfall pipes protected from waves?", "Wave and current forces are calculated based on oceanographic data, and concrete weight blocks are sized."],
-                ["Do you perform seawater pollution modeling?", "We simulate the impact of outfall lines on the ecosystem using 3D hydrodynamic models."],
-                ["Do you design coastal protection structures?", "We design rock armor, groynes, and breakwaters to prevent coastal erosion."],
-                ["What methods are used for flood flow calculations?", "50- and 100-year return flows are calculated using DSI Synthetic Hydrograph or Snyder methods."],
-                ["How are flood risk maps created?", "1D and 2D hydrodynamic modeling is done with HEC-RAS to determine water spread areas and depths."],
-                ["Is only concrete used in river rehabilitation?", "No, we design gabions and vegetated green sections with an ecological river rehabilitation concept."],
-                ["What is the purpose of a check dam?", "It prevents sediment brought by floods from mountainous basins from reaching settlements."],
-                ["Is flood analysis done for bridges?", "Potential scour depths at bridge piers are modeled to test the structure's safety during floods."],
-                ["What does a river basin management plan cover?", "It covers the protection of water resources and regional planning of sustainable water use."],
-                ["Do you design drainage projects for agriculture?", "We design open channel and closed pipe drainage networks to reclaim agricultural lands."],
-                ["Do you design ponds and small dams?", "We prepare final projects for earth fill or RCC ponds for irrigation and recreation purposes."],
-                ["How are riverbed displacement projects done?", "New channel routes are prepared in accordance with DSI criteria without disrupting the natural flow regime."],
-                ["Are structural calculations made for flood walls?", "Overturning, sliding, and seismic checks are performed for retaining walls according to Eurocodes."],
-                ["Why is GIS important in infrastructure?", "It allows all network data to be managed from a single screen, coordinated and smart (valves, pipe diameters) on a map."],
-                ["Are old CAD projects converted to GIS format?", "Yes, we convert classic drawings into smart network databases with attribute data and topology in ArcGIS."],
-                ["Do you collect field data for inventory?", "We create coordinated inventories of manholes and valves in the field using GPS and RTK."],
-                ["Do you perform drone mapping?", "We produce high-resolution orthophotos and Digital Elevation Models (DEM) for large basins using UAVs."],
-                ["What is network topology?", "It's the logical operational network of the system on GIS, such as water flow direction and connectivity rules."],
-                ["What is an Infrastructure Master Plan?", "It's the general planning of an infrastructure for the future development areas of a city."],
-                ["Do you prepare Feasibility Reports?", "We provide bank-approved reports including CAPEX/OPEX costs and Net Present Value (NPV) analyses."],
-                ["Do you perform Cost-Benefit Analysis?", "We calculate the Economic Internal Rate of Return (EIRR) for public investments and credit institutions."],
-                ["Do you support EIA (ESIA) processes?", "We provide infrastructure designs and site plans to firms preparing environmental impact assessment reports."],
-                ["Can you prepare tender files for EU Funds?", "We prepare tender files fully compliant with PRAG rules for projects financed by European Union grants."],
-                ["Do you perform Value Engineering?", "We optimize investment costs by revising existing projects without compromising safety or standards."],
-                ["How do you integrate Geotechnical Reports?", "We calculate liquefaction risks based on drilling data and design foundation systems according to the soil profile."],
-                ["Do you draw expropriation plans?", "We determine the parcels intersected by lines and facilities to produce maps for expropriation."],
-                ["What is the scope of Site Supervision?", "It's the full-time field auditing of manufacturing for compliance with the project and quality plans."],
-                ["What is your role in FIDIC contracts?", "We act as the Employer's Representative (Engineer) for management and supervision under FIDIC books."],
-                ["Do you review and approve progress payments?", "Field measurements are checked to ensure the accuracy of contractor progress payments for the employer."],
-                ["Do you prepare Tender BoQ?", "We produce error-free quantities and estimated budgets by analyzing projects according to market prices."],
-                ["Do you write Technical Specifications?", "We write specifications covering all quality control rules, from material tests to commissioning."],
-                ["Do Civil and MEP disciplines work together?", "Yes, our projects are fully integrated, with civil, mechanical, and electrical engineers working in coordination."],
-                ["How do you manage Site Commissioning?", "We consult on facility commissioning, dry/wet mechanical testing, and operational staff training."],
-                ["Do you draw steel construction?", "We prepare advanced structural analysis (Tekla/SAP2000) steel projects for treatment buildings."],
-                ["Do you provide support for historic restorations?", "We produce special engineering solutions like seismic retrofitting for historical textures."],
-                ["How does the As-Built project process work?", "Projects are revised based on the final built status on-site and tracked for authority approval."],
-                ["Is field support provided for revisions?", "We immediately produce engineering solutions on-site and draw revision projects in case of conflicts."],
-                ["Do you comply with World Bank standards?", "We prepare pollution models and environmental plans in full compliance with IFC and WB ESIA standards."],
-                ["What is Climate Resilient design?", "Drought and extreme rainfall projections are modeled to ensure the infrastructure withstands climate change."],
-                ["What is an infrastructure displacement strategy?", "It is the planning of how to relocate existing lines in new urban areas without cutting services."],
-                ["Do you perform water footprint calculations?", "We create water footprint inventories per ISO standards and offer reduction strategies for industrial plants."],
-                ["Do you design lines for desalination plants?", "We design the transmission of water from Reverse Osmosis plants to the city using special corrosion-resistant pipes."],
-                ["Do you design vacuum sewer systems?", "We design eco-friendly vacuum collection systems in areas where sealing is critical."],
-                ["Do you conduct energy optimization audits?", "We analyze energy consumption in facilities and suggest revisions for lower operational costs."],
-                ["Do you have projects for off-grid areas?", "We design deep well pump systems integrated with solar photovoltaic (PV) panels."],
-                ["Do you consult on transboundary water projects?", "We prepare hydraulic modeling and allocation reports in accordance with international water law and sharing criteria."],
-                ["Do you prepare biogas production projects?", "We design projects to generate electricity from biogas using digestion systems in large plants."],
-                ["Are odor control systems used in sewerage?", "Yes, odor control projects are designed for large shafts and pumping stations in sewer networks."],
-                ["How is sea backflow prevented during floods?", "Flap valves resistant to tidal movements and flood pumps are installed at discharge points."],
-                ["How is the replacement of old asbestos pipes planned?", "Asbestos lines are identified on GIS and renewal projects are prepared per health rules."],
-                ["How is chlorination designed in water tanks?", "Fully automatic dosing systems are designed by calculating water contact time per WHO criteria."],
-                ["How is life loss risk modeled in river floods?", "Risk zones are determined by calculating water flow velocity and depth using HEC-RAS."],
-                ["What is an artificial recharge project?", "A strategic project where excess rainfall is injected into aquifers to be stored for drought periods."],
-                ["Does O.A.K. Engineering participate in public tenders?", "We directly participate in survey, design, and supervision tenders opened by public institutions."],
-                ["In which provinces do you operate?", "Headquartered in Ankara, we can operate in all 81 provinces of Turkey and internationally."],
-                ["Do you produce Concept Designs for grants?", "We prepare conceptual design files highlighting environmental benefits for fund applications."],
-                ["Do you take part in coastal master planning?", "We consult on breakwater and dock areas by performing shoreline change and wave climate models."],
-                ["What is O.A.K. Engineering's contact number?", "You can reach us by phone at +90 312 499 91 67 or via WhatsApp."],
-                ["Can I send a project request via email?", "Yes, you can send your technical briefs or feasibility requests directly to oakproje@gmail.com."],
-                ["How can I get a technical proposal?", "You can get a technical/financial proposal within 24 hours via WhatsApp or email."],
-                ["Do you have specific designs for MENA infrastructure?", "We make process designs highly resistant to corrosion, suitable for hot climates and high salinity."],
-                ["Do you support LEED / BREEAM projects?", "We earn ecological certification points with greywater and sustainable drainage designs."],
-                ["Do you have personnel at international sites?", "Depending on project size, we establish a full-time engineering team or conduct periodic audits."],
-                ["How are BIM models used in infrastructure?", "Facilities are 3D modeled to avoid clashes between mechanical, concrete, and electrical elements."],
-                ["Do you work with geophysical experts?", "We fully integrate seismic surveys into projects with our expert geology and geophysics partners."],
-                ["What is O.A.K. Engineering's future vision?", "To design smart, climate-resilient infrastructures that minimize water and carbon footprints."],
-                ["How can I visit O.A.K. Engineering's office?", "Our office is in Gölbaşı, Ankara; you can get direct navigation from map apps using our address."]
+                ["Where is O.A.K. Engineering located?", "Our headquarters is in Gölbaşı, Ankara. We serve globally."],
+                ["What are your areas of expertise?", "We specialize in water networks, wastewater, flood management, GIS, and treatment plants."]
             ],
             de: [
-                ["Wo befindet sich O.A.K. Engineering?", "Unser Hauptsitz ist in Gölbaşı, Ankara. Wir bieten Beratungsdienste in der ganzen Türkei und international an."],
-                ["Wer ist der Gründer?", "Unsere Firma wurde von Bauingenieur Oğuzhan Aykut Kaya gegründet, Spezialist für Infrastruktur und Hochwasserschutz."],
-                ["In welchen Ingenieurbereichen sind Sie tätig?", "Wir beraten bei Projekten für Trinkwasser, Abwasser, Regenwasser, Hochwasserschutz, GIS und Kläranlagen."],
-                ["Bieten Sie internationale Beratung an?", "Ja, wir bieten Beratung nach internationalen Standards, insbesondere für von der Weltbank finanzierte Projekte."],
-                ["Was ist der Unterschied zwischen Beratung und Bauüberwachung?", "Beratung umfasst Planung und Ausschreibung, während Überwachung die Bauausführung auf Projektkonformität prüft."],
-                ["Welche Software wird für die Wassernetzmodellierung verwendet?", "Die hydraulische Modellierung erfolgt mit Software wie WaterCAD, WaterGEMS und EPAnet."],
-                ["Was ist Non-Revenue Water (NRW) Management?", "Es beinhaltet die Erkennung und Vermeidung von Wasserverlusten durch District Metered Areas (DMAs)."],
-                ["Wie wird die Kapazität von Wassertanks bestimmt?", "Sie wird basierend auf Bevölkerungsprognosen und Löschwasserreserven berechnet."],
-                ["Führen Sie Druckstoßanalysen durch?", "Ja, wir modellieren hydraulische Transienten und entwerfen Dämpfungssysteme für Übertragungsleitungen."],
-                ["Wie werden SCADA-Systeme integriert?", "Ventile und Pumpen werden über SPS-Schaltschränke autonom von einer Zentrale aus gesteuert."],
-                ["Entwerfen Sie Tiefbrunnen-Projekte?", "Ja, wir entwerfen Tiefbrunnenausrüstung passend zur Kapazitätsanalyse der Grundwasserressourcen."],
-                ["Entwerfen Sie Wasserprojekte für ländliche Gebiete?", "Wir entwerfen energiefreie Schwerkraftsysteme, die der lokalen Topographie angepasst sind."],
-                ["Warum sollten Abwasser und Regenwasser getrennt sein?", "Um die hydraulische Belastung der Kläranlagen zu reduzieren und Überläufe bei Fluten zu verhindern."],
-                ["Welche Kriterien gelten bei der Kanalisationsplanung?", "Abwassermenge pro Kopf, Infiltration und die Selbstreinigungsgeschwindigkeit werden berücksichtigt."],
-                ["Was ist Ihre Lösung für tiefe Ausgrabungen?", "Um extrem tiefe Ausgrabungen zu vermeiden, entwerfen wir Abwasserpumpstationen an strategischen Punkten."],
-                ["Warum wird HDPE in Abwasserrohren verwendet?", "Es wird wegen seiner Korrosionsbeständigkeit und Flexibilität bei seismischen Bewegungen bevorzugt."],
-                ["Wofür wird SewerCAD verwendet?", "Es wird verwendet, um Profile von Abwasserleitungen zu erstellen und Kapazitätsdefizite zu identifizieren."],
-                ["Was ist ein Düker?", "U-förmige Strukturen für Abwasserleitungen, die Hindernisse wie Flüsse oder Autobahnen unterqueren."],
-                ["Wie werden Schachtabstände bestimmt?", "Sie basieren auf Standardabständen, die den Zugang von Wartungsfahrzeugen ermöglichen."],
-                ["Wie wird der Regenwasserabfluss berechnet?", "Er wird mit der rationalen Methode und den meteorologischen IDF-Kurven der Region berechnet."],
-                ["Entwerfen Sie nachhaltige Entwässerungssysteme (SuDS)?", "Ja, wir entwerfen naturnahe grüne Infrastrukturen wie Regengärten zur Hochwasserminderung."],
-                ["Welche Berechnungen werden beim Durchlassdesign durchgeführt?", "Die hydraulische Kapazität wird ermittelt und das strukturelle Design basiert auf AASHTO-Lasten."],
-                ["Haben Sie Regenwassernutzungsprojekte?", "Wir erstellen umweltfreundliche Projekte, bei denen Regenwasser für die Bewässerung gesammelt wird."],
-                ["Was ist Mikrotunnelbau?", "Eine grabenlose Technologie zur Verlegung von Rohren ohne Verkehrsbehinderung in Stadtzentren."],
-                ["Welche Einheiten befinden sich in einer Kläranlage?", "Rechen, biologische Reaktoren und Schlammentwässerungseinheiten werden für de dezentrale Reinigung entworfen."],
-                ["Was ist eine erweiterte biologische Reinigung?", "Ein System, das neben Kohlenstoff auch Stickstoff und Phosphor aus dem Abwasser entfernt."],
-                ["Welche Standards gelten für biologische Berechnungen?", "Berechnungen verwenden deutsche ATV-DVWK- oder amerikanische EPA-Standards."],
-                ["Entwerfen Sie Kompaktkläranlagen?", "Ja, wir bereiten tragbare MBR- oder SBR-Behandlungsprojekte für kleine Siedlungen vor."],
-                ["Entwerfen Sie Schlammtrocknungsanlagen?", "Wir entwerfen solare oder thermische Trocknungsprojekte zur Volumenreduzierung."],
-                ["Wie wird Geruch in Kläranlagen gelöst?", "Gebäude werden abgedeckt und chemische Wäscher oder Biofilter-Lüftungssysteme entworfen."],
-                ["Wird die Wiederverwendung von Abwasser geplant?", "Wir entwerfen Ultrafiltrations- und UV-Einheiten für die landwirtschaftliche Nutzung."],
-                ["Beraten Sie zu Zero Liquid Discharge (ZLD)?", "Ja, wir entwickeln ZLD-Projekte mit Verdampfersystemen für Industrieanlagen."],
-                ["Welche Software modelliert Meeresableitungen?", "CORMIX und Visual Plumes werden für die Verdünnungsberechnungen im Meer verwendet."],
-                ["Wie werden Meeresableitungsrohre vor Wellen geschützt?", "Wellenkräfte werden berechnet und Beton-Gewichtsblöcke entsprechend dimensioniert."],
-                ["Führen Sie Meerwasser-Verschmutzungsmodellierungen durch?", "Wir simulieren die Auswirkungen von Ableitungen mit 3D-Hydrodynamikmodellen."],
-                ["Entwerfen Sie Küstenschutzstrukturen?", "Wir entwerfen Wasserbausteine und Wellenbrecher, um Küstenerosion zu verhindern."],
-                ["Welche Methoden werden für Hochwasserabflussberechnungen verwendet?", "Abflüsse werden je nach Beckengröße mit DSI-Synthetik- oder Snyder-Methoden berechnet."],
-                ["Wie werden Hochwasserrisikokarten erstellt?", "Mit HEC-RAS wird eine hydrodynamische Modellierung zur Bestimmung der Flutgebiete durchgeführt."],
-                ["Wird bei der Flusssanierung nur Beton verwendet?", "Nein, wir entwerfen Gabionen und begrünte Abschnitte mit einem ökologischen Konzept."],
-                ["Was ist der Zweck einer Geschiebesperre?", "Sie verhindert, dass Sedimente aus den Bergen die Siedlungen erreichen."],
-                ["Wird eine Hochwasseranalyse für Brücken durchgeführt?", "Kolktiefen an Brückenpfeilern werden modelliert, um die Sicherheit bei Hochwasser zu testen."],
-                ["Was deckt ein Flussgebietsmanagement plan ab?", "Er umfasst den Schutz von Ressourcen und die regionale Planung der nachhaltigen Wassernutzung."],
-                ["Entwerfen Sie Entwässerungsprojekte für die Landwirtschaft?", "Wir entwerfen Entwässerungsnetze zur Rückgewinnung landwirtschaftlicher Flächen."],
-                ["Entwerfen Sie Teiche und kleine Dämme?", "Wir bereiten endgültige Projekte für Erddämme für Bewässerung und Erholung vor."],
-                ["Wie werden Flussbettverlegungen durchgeführt?", "Neue Routen werden gemäß DSI-Kriterien ohne Störung des natürlichen Regimes vorbereitet."],
-                ["Werden statische Berechnungen für Hochwasserschutzwände durchgeführt?", "Kipp-, Gleit- und seismische Prüfungen werden nach Eurocodes durchgeführt."],
-                ["Warum ist GIS bei Infrastrukturprojekten wichtig?", "Es ermöglicht die koordinierte Verwaltung aller Netzwerkdaten auf einer Karte."],
-                ["Werden alte CAD-Projekte in das GIS-Format konvertiert?", "Ja, wir wandeln klassische Zeichnungen in intelligente Datenbanken in ArcGIS um."],
-                ["Sammeln Sie Felddaten für das Inventar?", "Wir erstellen koordinierte Inventare von Schächten im Feld mittels GPS und RTK."],
-                ["Führen Sie Drohnenkartierungen durch?", "Wir erstellen hochauflösende Orthofotos für große Becken mittels UAV-Photogrammetrie."],
-                ["Was ist Netzwerktopologie?", "Es ist das logische operative Netzwerk auf GIS, wie Wasserfließrichtung und Verbindungsregeln."],
-                ["Was ist ein Infrastruktur-Masterplan?", "Es ist die Generalplanung einer Infrastruktur für die künftigen Entwicklungsgebiete einer Stadt."],
-                ["Erstellen Sie Machbarkeitsstudien?", "Wir erstellen bankgeprüfte Berichte einschließlich CAPEX/OPEX und NPV-Analysen."],
-                ["Führen Sie Kosten-Nutzen-Analysen durch?", "Wir berechnen die wirtschaftliche Rendite für öffentliche Investitionen."],
-                ["Unterstützen Sie UVP-Prozesse?", "Wir liefern Infrastrukturdesigns und Lagepläne für Umweltverträglichkeitsprüfungen."],
-                ["Können Sie Ausschreibungsunterlagen für EU-Fonds erstellen?", "Wir erstellen PRAG-konforme Unterlagen für von der EU finanzierte Projekte."],
-                ["Führen Sie Value Engineering durch?", "Wir optimieren Investitionskosten durch die Überarbeitung bestehender Projekte."],
-                ["Wie integrieren Sie geotechnische Berichte?", "Wir entwerfen Fundamentsysteme gemäß dem Bodenprofil und den Bohrdaten."],
-                ["Zeichnen Sie Enteignungspläne?", "Wir ermitteln die von Leitungen geschnittenen Parzellen für Enteignungskarten."],
-                ["Was ist der Umfang der Bauüberwachung?", "Es ist die ständige Überprüfung der Bauausführung auf Konformität mit dem Projekt."],
-                ["Was ist Ihre Rolle in FIDIC-Verträgen?", "Wir agieren als Vertreter des Arbeitgebers für das Management unter FIDIC-Büchern."],
-                ["Prüfen und genehmigen Sie Abschlagszahlungen?", "Feldmessungen werden überprüft, um die Richtigkeit der Zahlungen sicherzustellen."],
-                ["Erstellen Sie Leistungsverzeichnisse (BoQ)?", "Wir erstellen fehlerfreie Mengen und Budgets durch Analyse der Marktpreise."],
-                ["Schreiben Sie technische Spezifikationen?", "Wir schreiben Spezifikationen, die alle Qualitätsregeln von Materialtests bis Inbetriebnahme abdecken."],
-                ["Arbeiten Bau- und MEP-Ingenieure zusammen?", "Ja, unsere Projekte sind voll integriert, wobei alle Ingenieure koordiniert zusammenarbeiten."],
-                ["Wie leiten Sie die Inbetriebnahme?", "Wir beraten bei der Inbetriebnahme der Anlage und bei der Schulung des Personals."],
-                ["Zeichnen Sie Stahlkonstruktionen?", "Wir erstellen Stahlprojekte (Tekla/SAP2000) für Kläranlagengebäude."],
-                ["Bieten Sie Unterstützung für historische Restaurierungen?", "Wir erstellen spezielle Lösungen wie seismische Nachrüstung für historische Texturen."],
-                ["Wie funktioniert the As-Built-Prozess?", "Projekte werden basierend auf dem Endzustand vor Ort revidiert und zur Genehmigung verfolgt."],
-                ["Wird Feldunterstützung bei Revisionen geleistet?", "Wir produzieren sofort Ingenieurlösungen vor Ort bei Infrastrukturkonflikten."],
-                ["Halten Sie die Umweltstandards der Weltbank ein?", "Wir erstellen Modelle in voller Übereinstimmung mit IFC- und WB-ESIA-Standards."],
-                ["Was ist klimaresilientes Design?", "Dürreprognosen werden modelliert, um sicherzustellen, dass die Infrastruktur dem Klimawandel standhält."],
-                ["Was ist eine Infrastruktur-Verschiebungsstrategie?", "Es ist die Planung der Verlegung bestehender Leitungen in neuen Stadtgebieten."],
-                ["Führen Sie Wasser-Fußabdruck-Berechnungen durch?", "Wir erstellen Inventare nach ISO-Standards und bieten Reduktionsstrategien an."],
-                ["Entwerfen Sie Leitungen für Entsalzungsanlagen?", "Wir entwerfen die Übertragung von Wasser aus Umkehrosmoseanlagen in die Stadt."],
-                ["Entwerfen Sie Vakuumben-Kanalisationssysteme?", "Wir entwerfen umweltfreundliche Vakuumsysteme für Gebiete, in denen Abdichtung kritisch ist."],
-                ["Führen Sie Energieoptimierungsaudits durch?", "Wir analysieren den Energieverbrauch und schlagen Revisionen für geringere Kosten vor."],
-                ["Haben Sie Projekte für netzunabhängige Gebiete?", "Wir entwerfen Tiefbrunnenpumpensysteme, die mit Photovoltaikmodulen integriert sind."],
-                ["Beraten Sie bei grenzüberschreitenden Wasserprojekten?", "Wir erstellen Modellierungen gemäß dem internationalen Wasserrecht."],
-                ["Erstellen Sie Biogas-Produktionsprojekte?", "Wir entwerfen Projekte zur Stromerzeugung aus Biogas in großen Kläranlagen."],
-                ["Werden Geruchskontrollsysteme in der Kanalisation eingesetzt?", "Ja, Projekte werden für Schächte und Pumpstationen in Kanalnetzen konzipiert."],
-                ["Wie wird Meeresrückfluss bei Fluten verhindert?", "Rückschlagklappen und Hochwasserpumpen werden an Entladepunkten installiert."],
-                ["Wie wird der Austausch alter Asbestrohre geplant?", "Asbestleitungen werden im GIS identifiziert und Erneuerungsprojekte vorbereitet."],
-                ["Wie wird die Chlorung in Wassertanks geplant?", "Vollautomatische Dosiersysteme werden nach WHO-Kriterien entworfen."],
-                ["Wie wird das Risiko von Todesfällen bei Fluten modelliert?", "Gefahrenkarten werden durch Berechnung von Geschwindigkeit und Tiefe mit HEC-RAS bestimmt."],
-                ["Was ist ein Grundwasser-Anreicherungsprojekt?", "Ein Projekt, bei dem überschüssiger Niederschlag für Dürreperioden gespeichert wird."],
-                ["Nimmt O.A.K. Engineering an öffentlichen Ausschreibungen teil?", "Wir nehmen direkt an Design- und Überwachungsausschreibungen öffentlicher Institutionen teil."],
-                ["In welchen Provinzen sind Sie tätig?", "Mit Hauptsitz in Ankara können wir in allen 81 Provinzen der Türkei und international tätig sein."],
-                ["Erstellen Sie Konzeptentwürfe für Förderanträge?", "Wir bereiten Dateien vor, die die Umweltvorteile für Fondsanwendungen hervorheben."],
-                ["Nehmen Sie an der Küstenmasterplanung teil?", "Wir beraten bei Wellenbrechern durch Küstenlinien- und Wellenklimamodelle."],
-                ["Wie lautet die Kontaktnummer von O.A.K. Engineering?", "Sie erreichen uns telefonisch unter +90 312 499 91 67 oder über WhatsApp."],
-                ["Kann I eine Projektanfrage per E-Mail senden?", "Ja, Sie können Ihre technischen Briefings direkt an oakproje@gmail.com senden."],
-                ["Wie kann ich ein technisches Angebot erhalten?", "Sie können innerhalb von 24 Stunden ein Angebot über WhatsApp oder E-Mail erhalten."],
-                ["Haben Sie spezifische Designs für die MENA-Infrastruktur?", "Wir machen Prozessdesigns hochgradig korrosionsbeständig für heiße Klimate."],
-                ["Unterstützen Sie LEED / BREEAM Projekte?", "Wir verdienen ökologische Zertifizierungspunkte mit Grauwasser- und Entwässerungsdesigns."],
-                ["Haben Sie Personal auf internationalen Baustellen?", "Je nach Projektgröße stellen wir ein Team auf oder führen regelmäßige Audits durch."],
-                ["Wie werden BIM-Modelle in der Infrastruktur eingesetzt?", "Anlagen werden 3D modelliert, um Konflikte zwischen den Elementen zu vermeiden."],
-                ["Arbeiten Sie mit geophysikalischen Experten zusammen?", "Wir integrieren seismische Untersuchungen mit unseren erfahrenen Partnern voll in Projekte."],
-                ["Was ist die Zukunftsvision von O.A.K. Engineering?", "Die Entwicklung intelligenter Infrastrukturen, die den Wasserfußabdruck minimieren."],
-                ["Wie komme ich zum Büro von O.A.K. Engineering?", "Unser Büro ist in Gölbaşı, Ankara; Sie können direkte Navigation über Karten-Apps erhalten."]
+                ["Wo befindet sich O.A.K. Engineering?", "Hauptsitz ist in Gölbaşı, Ankara. Wir sind international tätig."],
+                ["Welche Fachgebiete decken Sie ab?", "Trinkwasser, Abwasser, Hochwasserschutz, GIS und Kläranlagen."]
             ]
         };
 
         const i18n = {
             tr: {
                 metaTitle: "O.A.K. Mühendislik | Proje, Müşavirlik ve Altyapı Danışmanlığı",
-                metaDesc: "Ankara merkezli O.A.K. Mühendislik; içme suyu, atıksu, taşkın koruma, CBS, deniz deşarjı ve arıtma tesisi projelerinde uluslararası müşavirlik hizmeti sunar.",
-                nav: { home: "Ana Sayfa", about: "Hakkımızda", services: "Hizmetler", process: "Süreç", faq: "SSS", contact: "İletişim", wa: "WhatsApp" },
-                hero: { badge: "Premium Müşavirlik", title: "Geleceğin Altyapısını<br/><span class='hero-text-gradient font-serif'>Bugünden Tasarlıyoruz</span>", desc: "Uluslararası mühendislik standartlarına uygun; içme suyu, atıksu, taşkın koruma ve iklim dirençli altyapı projelerinde global müşavirlik hizmetleri.", cta1: "Projeyi Konuşalım", cta2: "Uzmanlık Alanlarımız" },
-                about: { title: "Uluslararası Vizyon,<br/>Kusursuz Mühendislik", p1: "O.A.K. Mühendislik olarak; küresel ısınma ve artan nüfus dinamiklerini göz önünde bulundurarak, su yönetimi ve altyapı projelerinde üst düzey mühendislik disipliniyle çalışıyoruz.", p2: "Dünya Bankası, EBRD ve kamu projelerinde fizibiliteden saha kontrollüğüne kadar tüm süreçlerde çevre duyarlılığını ve kaliteyi garanti ediyoruz.", founder: "Oğuzhan Aykut Kaya", role: "İnşaat Mühendisi / Kurucu" },
+                metaDesc: "Ankara merkezli O.A.K. Mühendislik; içme suyu, atıksu, taşkın koruma, CBS ve arıtma tesislerinde uluslararası müşavirlik hizmeti sunar.",
+                nav: { home: "Ana Sayfa", about: "Hakkımızda", services: "Hizmetler", process: "Süreç", refs: "Referanslar", faq: "SSS", contact: "İletişim", wa: "Mesaj Gönder" },
+                hero: { badge: "Premium Müşavirlik", title: "Geleceğin Altyapısını<br/><span class='hero-text-gradient font-serif'>Bugünden Tasarlıyoruz</span>", desc: "Uluslararası standartlarda; içme suyu, atıksu ve iklim dirençli altyapı projelerinde global müşavirlik hizmetleri.", cta1: "Projeyi Konuşalım", cta2: "Uzmanlık Alanlarımız" },
+                about: { title: "Uluslararası Vizyon,<br/>Kusursuz Mühendislik", p1: "O.A.K. Mühendislik olarak; su yönetimi ve altyapı projelerinde üst düzey mühendislik disipliniyle çalışıyoruz.", p2: "Dünya Bankası ve kamu projelerinde fizibiliteden kontrollüğüne kadar kaliteyi garanti ediyoruz.", founder: "Oğuzhan Aykut Kaya", role: "İnşaat Mühendisi / Kurucu" },
                 servicesTitle: "Global Uzmanlık Alanlarımız",
                 services: [
                     { title: "İçme Suyu Modelleme", desc: "Su kayıp kaçak yönetimi (NRW) ve hidrolik SCADA entegrasyonu.", icon: "water" },
-                    { title: "Atıksu & Yağmursuyu", desc: "Ayrık sistem tasarımları, mikrotünelleme ve dirençli drenaj (SuDS).", icon: "waste" },
-                    { title: "Taşkın Risk Yönetimi", desc: "HEC-RAS ile 2D taşkın modelleme ve doğa temelli dere ıslahı.", icon: "flood" },
+                    { title: "Atıksu & Yağmursuyu", desc: "Ayrık sistem tasarımları ve dirençli drenaj sistemleri (SuDS).", icon: "waste" },
+                    { title: "Taşkın Risk Yönetimi", desc: "HEC-RAS ile 2D modelleme ve doğa temelli dere ıslahı.", icon: "flood" },
                     { title: "Fizibilite & ÇED", desc: "Uluslararası finans fonları için master plan ve fizibilite raporları.", icon: "feasibility" },
-                    { title: "Akıllı CBS Projeleri", desc: "Coğrafi Bilgi Sistemleri tabanlı şebeke envanterlemesi ve veri yönetimi.", icon: "gis" },
-                    { title: "Saha Kontrollüğü", desc: "FIDIC standartlarında proje yönetimi, hakediş ve QA/QC saha denetimi.", icon: "supervision" }
+                    { title: "Akıllı CBS Projeleri", desc: "Geografik Bilgi Sistemleri tabanlı envanterleme ve veri yönetimi.", icon: "gis" },
+                    { title: "Saha Kontrollüğü", desc: "FIDIC standartlarında proje yönetimi ve saha denetimi.", icon: "supervision" }
                 ],
-                processTitle: "Mühendislik Yaklaşımımız",
-                process: [ { title: "Keşif & Etüt", desc: "Topografik ve jeolojik verilerin toplanması." }, { title: "Optimum Tasarım", desc: "CAPEX/OPEX maliyetlerinin minimize edilmesi." }, { title: "Kalite Güvencesi", desc: "Sıfır hata prensibiyle saha müşavirliği." } ],
+                processTitle: "Proje Geliştirme ve Uygulama Sürecimiz",
+                process: [ 
+                    { title: "Etüt ve Fizibilite", desc: "Projenin teknik, ekonomik ve çevresel boyutlarının analiz edilmesi.", details: ["Topografik Ölçümler", "Jeoteknik Analizler", "ÇED Raporlaması"] }, 
+                    { title: "Tasarım ve Modelleme", desc: "Optimum mühendislik çözümleriyle detaylı uygulama projelerinin çizimi.", details: ["Hidrolik Modelleme", "BIM Entegrasyonu", "Değer Mühendisliği"] }, 
+                    { title: "İhale ve Sözleşme", desc: "Uluslararası standartlarda (FIDIC) ihale dosyalarının hazırlanması.", details: ["Metraj ve Keşif", "Teknik Şartnameler", "Sözleşme Yönetimi"] },
+                    { title: "Kontrollük ve Kabul", desc: "Saha imalatlarının denetimi ve projenin sıfır hatayla teslim alınması.", details: ["İSG (HSE) Denetimi", "Hakediş Onayları", "Test ve Devreye Alma"] }
+                ],
                 faqTitle: "Sıkça Sorulan Sorular",
-                searchPlaceholder: "Arama yapın...",
+                searchPlaceholder: "Ara...",
                 contactTitle: "Projeleriniz İçin<br/>İletişime Geçin",
                 footerDesc: "Sürdürülebilir, iklim dirençli ve yenilikçi mühendislik çözümleri.",
-                waMsg: "Merhaba, O.A.K. Mühendislik'in müşavirlik hizmetleri hakkında bilgi almak istiyorum."
+                waMsg: "Merhaba, O.A.K. Mühendislik'ten bilgi almak istiyorum.",
+                refsTitle: "Referans Projelerimiz",
+                refsDesc: "Kuruluşumuzdan bugüne tamamladığımız ulusal ve uluslararası vizyon projeler.",
+                institutionsTitle: "Çözüm Ortakları ve Kurumlar",
+                institutions: ["DSİ", "İLBANK", "ASKİ", "İZSU", "DESKİ", "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı", "Polis Akademisi", "Tarım ve Orman Bakanlığı", "Belediyeler", "Organize Sanayi Bölgeleri", "Özel Kurum ve Kuruluşlar"],
+                softwareTitle: "Kullanılan Programlar",
+                software: ["MsKanal", "MsSu", "MsYağmur", "Ankisoft", "MicroStation", "Map Power", "Autocad", "Netcad", "Sulama Optimizasyon Programları"],
+                backHome: "Ana Sayfaya Dön"
             },
             en: {
                 metaTitle: "O.A.K. Engineering | Project, Consulting, and Infrastructure Advisory",
                 metaDesc: "Ankara-based O.A.K. Engineering provides international consulting services in water and infrastructure projects.",
-                nav: { home: "Home", about: "About", services: "Services", process: "Process", faq: "FAQ", contact: "Contact", wa: "WhatsApp" },
-                hero: { badge: "Premium Consulting", title: "Designing the Infrastructure<br/><span class='hero-text-gradient font-serif'>of the Future</span>", desc: "Global consulting services in drinking water, wastewater, flood protection, and climate-resilient infrastructure complying with international standards.", cta1: "Discuss Project", cta2: "Our Expertise" },
-                about: { title: "International Vision,<br/>Flawless Engineering", p1: "At O.A.K. Engineering, we operate with a top-tier engineering discipline in water management and infrastructure projects.", p2: "We guarantee environmental awareness and quality in all processes, from feasibility to site supervision.", founder: "Oğuzhan Aykut Kaya", role: "Civil Engineer / Founder" },
-                servicesTitle: "Global Areas of Expertise",
+                nav: { home: "Home", about: "About", services: "Services", process: "Process", refs: "References", faq: "FAQ", contact: "Contact", wa: "WhatsApp" },
+                hero: { badge: "Premium Consulting", title: "Designing Infrastructure<br/><span class='hero-text-gradient font-serif'>For The Future</span>", desc: "Global consulting services in water and climate-resilient projects complying with intl. standards.", cta1: "Discuss Project", cta2: "Our Expertise" },
+                about: { title: "International Vision,<br/>Perfect Engineering", p1: "At O.A.K. Engineering, we operate with top-tier discipline in water management.", p2: "We guarantee quality in all processes from feasibility to supervision.", founder: "Oğuzhan Aykut Kaya", role: "Civil Engineer / Founder" },
+                servicesTitle: "Areas of Expertise",
                 services: [
                     { title: "Water Network", desc: "NRW management and hydraulic SCADA integration.", icon: "water" },
                     { title: "Wastewater", desc: "Separated system designs and resilient drainage.", icon: "waste" },
-                    { title: "Flood Management", desc: "2D flood modeling with HEC-RAS.", icon: "flood" },
-                    { title: "Feasibility & ESIA", desc: "Master plans for international financial funds.", icon: "feasibility" },
+                    { title: "Flood Management", desc: "2D modeling with HEC-RAS and river restoration.", icon: "flood" },
+                    { title: "Feasibility", desc: "Master plans and reports for intl. financial funds.", icon: "feasibility" },
                     { title: "Smart GIS", desc: "GIS-based network inventory and data management.", icon: "gis" },
-                    { title: "Site Supervision", desc: "Project management and QA/QC under FIDIC.", icon: "supervision" }
+                    { title: "Site Supervision", desc: "Project management and auditing under FIDIC.", icon: "supervision" }
                 ],
-                processTitle: "Our Approach",
-                process: [ { title: "Survey", desc: "Collecting topographic data." }, { title: "Design", desc: "Minimizing CAPEX/OPEX costs." }, { title: "Quality", desc: "Supervision with a zero-defect principle." } ],
-                faqTitle: "Frequently Asked Questions",
+                processTitle: "Our Project Development & Execution Process",
+                process: [ 
+                    { title: "Survey & Feasibility", desc: "Analyzing the technical, economic, and environmental aspects of the project.", details: ["Topographic Surveys", "Geotechnical Analysis", "ESIA Reporting"] }, 
+                    { title: "Design & Modeling", desc: "Drawing detailed implementation projects with optimal engineering solutions.", details: ["Hydraulic Modeling", "BIM Integration", "Value Engineering"] }, 
+                    { title: "Tender & Contracts", desc: "Preparation of tender documents at international standards (FIDIC).", details: ["BoQ Preparation", "Technical Specifications", "Contract Management"] },
+                    { title: "Supervision & Handover", desc: "Auditing site manufacturing and receiving the project with zero defects.", details: ["HSE Auditing", "Payment Approvals", "Testing & Commissioning"] } 
+                ],
+                faqTitle: "FAQ",
                 searchPlaceholder: "Search...",
                 contactTitle: "Contact Us For<br/>Your Projects",
-                footerDesc: "Sustainable, climate-resilient, and innovative engineering solutions.",
-                waMsg: "Hello, I would like to get information about O.A.K. Engineering."
+                footerDesc: "Sustainable, climate-resilient engineering solutions.",
+                waMsg: "Hello, I would like to get information about O.A.K. Engineering.",
+                refsTitle: "Our Reference Projects",
+                refsDesc: "National and international vision projects we have completed since our establishment.",
+                institutionsTitle: "Partners and Institutions",
+                institutions: ["DSI", "ILBANK", "ASKI", "IZSU", "DESKI", "Ministry of Environment and Urbanization", "Police Academy", "Ministry of Agriculture and Forestry", "Municipalities", "Organized Industrial Zones", "Private Institutions"],
+                softwareTitle: "Software Used",
+                software: ["MsKanal", "MsSu", "MsYağmur", "Ankisoft", "MicroStation", "Map Power", "Autocad", "Netcad", "Irrigation Optimization Software"],
+                backHome: "Back to Home"
             },
             de: {
-                metaTitle: "O.A.K. Engineering | Projekt, Beratung und Infrastrukturberatung",
-                metaDesc: "O.A.K. Engineering mit Sitz in Ankara bietet internationale Beratungsdienste für Trinkwasser-, Abwasser- und Hochwasserschutzprojekte an.",
-                nav: { home: "Startseite", about: "Über uns", services: "Dienste", process: "Prozess", faq: "FAQ", contact: "Kontakt", wa: "WhatsApp" },
-                hero: { badge: "Premium Beratung", title: "Infrastruktur der<br/><span class='hero-text-gradient font-serif'>Zukunft Entwerfen</span>", desc: "Globale Beratungsdienste für Trinkwasser, Abwasser und klimaresiliente Infrastruktur nach internationalen Standards.", cta1: "Projekt Besprechen", cta2: "Expertise" },
-                about: { title: "Internationale Vision,<br/>Fehlerfreie Technik", p1: "Wir arbeiten bei O.A.K. Engineering mit höchster Disziplin im Wassermanagement.", p2: "Wir garantieren Qualität in allen Prozessen, von der Machbarkeit bis zur Bauüberwachung.", founder: "Oğuzhan Aykut Kaya", role: "Bauingenieur / Gründer" },
+                metaTitle: "O.A.K. Engineering | Projekt, Beratung und Infrastruktur",
+                metaDesc: "O.A.K. Engineering bietet internationale Beratungsdienste für Trinkwasser-, Abwasser- und Hochwasserschutzprojekte.",
+                nav: { home: "Start", about: "Über uns", services: "Dienste", process: "Prozess", refs: "Referenzen", faq: "FAQ", contact: "Kontakt", wa: "WhatsApp" },
+                hero: { badge: "Premium Beratung", title: "Infrastruktur der<br/><span class='hero-text-gradient font-serif'>Zukunft Entwerfen</span>", desc: "Globale Beratungsdienste für Wasser und klimaresiliente Infrastruktur nach int. Standards.", cta1: "Projekt Besprechen", cta2: "Expertise" },
+                about: { title: "Internationale Vision,<br/>Fehlerfreie Technik", p1: "Wir arbeiten bei O.A.K. Engineering mit höchster Disziplin im Wassermanagement.", p2: "Wir garantieren Qualität in allen Prozessen.", founder: "Oğuzhan Aykut Kaya", role: "Bauingenieur / Gründer" },
                 servicesTitle: "Unsere Fachgebiete",
                 services: [
                     { title: "Wassernetz", desc: "NRW-Management und SCADA-Integration.", icon: "water" },
-                    { title: "Abwasser", desc: "Trennsystementwürfe und widerstandsfähige Entwässerung.", icon: "waste" },
-                    { title: "Hochwasser", desc: "2D-Hochwassermodellierung mit HEC-RAS.", icon: "flood" },
-                    { title: "Machbarkeit", desc: "Masterpläne für internationale Fonds.", icon: "feasibility" },
+                    { title: "Abwasser", desc: "Trennsystementwürfe und Entwässerung.", icon: "waste" },
+                    { title: "Hochwasser", desc: "2D-Modellierung mit HEC-RAS.", icon: "flood" },
+                    { title: "Machbarkeit", desc: "Masterpläne für int. Fonds.", icon: "feasibility" },
                     { title: "Smart GIS", desc: "Netzwerkinventarisierung basierend auf GIS.", icon: "gis" },
-                    { title: "Bauüberwachung", desc: "Projektmanagement und QA/QC (FIDIC).", icon: "supervision" }
+                    { title: "Bauüberwachung", desc: "Projektmanagement (FIDIC).", icon: "supervision" }
                 ],
-                processTitle: "Unser Ansatz",
-                process: [ { title: "Studie", desc: "Sammlung topografischer Daten." }, { title: "Design", desc: "Minimierung der CAPEX/OPEX-Kosten." }, { title: "Qualität", desc: "Bauüberwachung mit Null-Fehler-Prinzip." } ],
-                faqTitle: "Häufig Gestellte Fragen",
+                processTitle: "Unser Projektentwicklungs- und Ausführungsprozess",
+                process: [ 
+                    { title: "Studie & Machbarkeit", desc: "Analyse der technischen, wirtschaftlichen und ökologischen Aspekte des Projekts.", details: ["Topografische Vermessung", "Geotechnische Analyse", "UVP-Berichterstattung"] }, 
+                    { title: "Design & Modellierung", desc: "Zeichnung detaillierter Ausführungsprojekte mit optimalen Ingenieurlösungen.", details: ["Hydraulische Modellierung", "BIM-Integration", "Value Engineering"] }, 
+                    { title: "Ausschreibung & Verträge", desc: "Erstellung von Ausschreibungsunterlagen nach internationalen Standards (FIDIC).", details: ["Leistungsverzeichnisse (BoQ)", "Technische Spezifikationen", "Vertragsmanagement"] },
+                    { title: "Überwachung & Übergabe", desc: "Prüfung der Bauausführung und fehlerfreie Abnahme des Projekts.", details: ["HSE-Prüfung", "Zahlungsfreigaben", "Test & Inbetriebnahme"] } 
+                ],
+                faqTitle: "FAQ",
                 searchPlaceholder: "Suche...",
                 contactTitle: "Kontaktieren Sie Uns",
-                footerDesc: "Nachhaltige, klimaresiliente und innovative Ingenieurlösungen.",
-                waMsg: "Hallo, ich möchte Informationen über O.A.K. Engineering erhalten."
+                footerDesc: "Nachhaltige Ingenieurlösungen.",
+                waMsg: "Hallo, ich möchte Informationen erhalten.",
+                refsTitle: "Unsere Referenzprojekte",
+                refsDesc: "Nationale und internationale Vision-Projekte, die wir abgeschlossen haben.",
+                institutionsTitle: "Partner und Institutionen",
+                institutions: ["DSI", "ILBANK", "ASKI", "IZSU", "DESKI", "Umweltministerium", "Polizeiakademie", "Landwirtschaftsministerium", "Gemeinden", "Industriezonen", "Private Institutionen"],
+                softwareTitle: "Verwendete Software",
+                software: ["MsKanal", "MsSu", "MsYağmur", "Ankisoft", "MicroStation", "Map Power", "Autocad", "Netcad", "Bewässerungsoptimierungssoftware"],
+                backHome: "Zurück zur Startseite"
             }
         };
 
-        // 2. APP STATE
+        // 2. STATE MANAGEMENT
         let currentLang = 'tr';
+        let currentPage = 'home'; // 'home' veya 'references' olabilir.
 
-        // 3. CORE FUNCTIONS
-        function updateSEOAndJSONLD(t) {
-            document.querySelector('meta[name="description"]').content = t.metaDesc;
-            document.title = t.metaTitle;
-            
-            let oldFaqSchema = document.getElementById('faq-schema');
-            if(oldFaqSchema) oldFaqSchema.remove();
-
-            const faqSchema = {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                "mainEntity": faqDB[currentLang].map(item => ({
-                    "@type": "Question",
-                    "name": item[0],
-                    "acceptedAnswer": { "@type": "Answer", "text": item[1] }
-                }))
-            };
-
-            const scriptFaq = document.createElement('script');
-            scriptFaq.id = 'faq-schema';
-            scriptFaq.type = 'application/ld+json';
-            scriptFaq.text = JSON.stringify(faqSchema);
-            document.head.appendChild(scriptFaq);
-
-            let oldBizSchema = document.getElementById('biz-schema');
-            if(oldBizSchema) oldBizSchema.remove();
-
-            const bizSchema = {
-                "@context": "https://schema.org",
-                "@type": ["EngineeringBusiness", "ProfessionalService", "LocalBusiness"],
-                "name": "O.A.K. Mühendislik Proje Müşavirlik Mimarlık ve Danışmanlık",
-                "url": "https://oakproje.com",
-                "telephone": "+903124999167",
-                "email": "oakproje@gmail.com",
-                "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "Hacı Hasan Mah. Hürriyet Cad. No:7",
-                    "addressLocality": "Gölbaşı",
-                    "addressRegion": "Ankara",
-                    "postalCode": "06830",
-                    "addressCountry": "TR"
-                },
-                "geo": { "@type": "GeoCoordinates", "latitude": 39.7958, "longitude": 32.8085 },
-                "founder": { "@type": "Person", "name": "Oğuzhan Aykut Kaya", "jobTitle": "İnşaat Mühendisi" },
-                "sameAs": ["https://www.linkedin.com/in/oğuzhan-aykut-kaya-b3852a47/"],
-                "description": t.metaDesc
-            };
-
-            const scriptBiz = document.createElement('script');
-            scriptBiz.id = 'biz-schema';
-            scriptBiz.type = 'application/ld+json';
-            scriptBiz.text = JSON.stringify(bizSchema);
-            document.head.appendChild(scriptBiz);
+        // 3. ROUTING & RENDERING LOGIC
+        function navigateTo(page) {
+            currentPage = page;
+            window.scrollTo({top: 0, behavior: 'auto'});
+            renderApp();
         }
 
         function scrollToSection(id) {
-            const element = document.getElementById(id);
-            if(element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-                document.getElementById('mobile-menu-container').classList.add('hidden');
+            if(currentPage !== 'home') {
+                currentPage = 'home';
+                renderApp();
+                setTimeout(() => {
+                    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            } else {
+                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
             }
+            document.getElementById('mobile-menu-container').classList.add('hidden');
         }
 
         function setLanguage(lang) {
-            window.location.hash = lang;
+            currentLang = lang;
+            renderApp();
+            document.getElementById('mobile-menu-container').classList.add('hidden');
         }
 
         function openFaq() {
@@ -702,277 +419,295 @@
 
         function renderFaqList(filter = "") {
             const t = i18n[currentLang];
-            document.getElementById('modal-faq-title').innerText = t.faqTitle;
-            document.getElementById('faq-search-input').placeholder = t.searchPlaceholder;
+            const titleEl = document.getElementById('modal-faq-title');
+            const searchEl = document.getElementById('faq-search-input');
+            const containerEl = document.getElementById('faq-list-container');
+            
+            if (titleEl) titleEl.innerText = t.faqTitle;
+            if (searchEl) searchEl.placeholder = t.searchPlaceholder;
 
-            let currentFaqs = faqDB[currentLang];
+            let list = faqDB[currentLang];
             const term = filter.toLocaleLowerCase(currentLang === 'tr' ? 'tr-TR' : 'en-US');
             let html = '';
             
-            currentFaqs.forEach((item, idx) => {
+            list.forEach((item, idx) => {
                 if(item[0].toLocaleLowerCase().includes(term) || item[1].toLocaleLowerCase().includes(term)) {
                     html += `
-                        <details class="group bg-white rounded-xl border border-slate-200 overflow-hidden transition-all">
-                            <summary class="flex justify-between items-center cursor-pointer p-4 sm:p-5 font-semibold text-slate-800 hover:text-accent transition marker:content-none select-none">
-                                <span class="pe-4 flex items-start gap-3">
-                                    <span class="text-accent opacity-50 font-mono text-sm pt-0.5">#${(idx+1).toString().padStart(3,'0')}</span>
-                                    <span>${item[0]}</span>
+                        <details class="group bg-white rounded-xl border border-slate-200 overflow-hidden transition-all shadow-sm">
+                            <summary class="flex justify-between items-center cursor-pointer p-4 font-semibold text-slate-800 hover:text-accent marker:content-none">
+                                <span class="pr-4 flex gap-3 text-sm lg:text-base">
+                                    <span class="text-accent opacity-40 font-mono">#${(idx+1).toString().padStart(2,'0')}</span>
+                                    ${item[0]}
                                 </span>
-                                <span class="transition-transform duration-300 group-open:rotate-180 text-accent flex-shrink-0 bg-slate-50 p-2 rounded-full">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                                </span>
+                                <svg class="w-5 h-5 transition-transform duration-300 group-open:rotate-180 text-accent flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                             </summary>
-                            <div class="px-5 pb-5 text-slate-600 leading-relaxed border-t border-slate-50 pt-4 bg-slate-50/50">${item[1]}</div>
-                        </details>
-                    `;
+                            <div class="px-5 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-50 pt-4">${item[1]}</div>
+                        </details>`;
                 }
             });
-            if(html === '') html = `<div class="text-center py-10 text-slate-500 bg-white rounded-xl border border-dashed border-slate-300">Sonuç bulunamadı.</div>`;
-            document.getElementById('faq-list-container').innerHTML = html;
+            document.getElementById('faq-list-container').innerHTML = html || `<p class='text-center py-10 text-slate-400'>Sonuç bulunamadı.</p>`;
+        }
+
+        function updateSEO(t) {
+            document.title = i18n[currentLang].metaTitle;
+            document.querySelector('meta[name="description"]').content = t.metaDesc;
         }
 
         function getLandingPageHtml(t) {
             return `
-            <!-- HERO -->
-            <section id="hero" class="parallax-hero text-white border-b-8 border-accent">
+            <section id="hero" class="parallax-hero text-white">
                 <div class="parallax-bg" id="hero-parallax-bg"></div>
                 <div class="bg-grid-overlay"></div>
-                
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20 lg:py-32">
                     <div class="max-w-4xl">
-                        <span class="inline-block py-2 px-5 rounded-full bg-white/10 text-white text-xs font-bold tracking-[0.2em] uppercase mb-10 border border-white/20 backdrop-blur-md">
+                        <span class="inline-block py-1.5 px-4 rounded-full bg-white/10 text-white text-[10px] lg:text-xs font-bold tracking-[0.2em] uppercase mb-8 border border-white/20 backdrop-blur-md">
                             ${t.hero.badge}
                         </span>
-                        <h1 class="text-5xl md:text-6xl lg:text-8xl font-bold tracking-tight mb-10 leading-[1.1] font-serif drop-shadow-2xl">
-                            ${t.hero.title}
-                        </h1>
-                        <p class="text-xl md:text-2xl text-slate-200 mb-14 leading-relaxed font-light max-w-2xl drop-shadow-md">
-                            ${t.hero.desc}
-                        </p>
-                        <div class="flex flex-col sm:flex-row gap-6">
-                            <button onclick="scrollToSection('contact')" class="inline-flex justify-center items-center px-10 py-5 rounded-2xl text-primary bg-white hover:bg-slate-100 shadow-[0_20px_50px_rgba(255,255,255,0.15)] font-bold text-lg transition-all transform hover:-translate-y-1">
-                                ${t.hero.cta1}
-                            </button>
-                            <button onclick="scrollToSection('services')" class="inline-flex justify-center items-center px-10 py-5 border-2 border-white/30 rounded-2xl text-white hover:bg-white/10 backdrop-blur-sm font-semibold text-lg transition-all transform hover:-translate-y-1">
-                                ${t.hero.cta2}
-                            </button>
+                        <h1 class="text-4xl md:text-6xl lg:text-8xl font-bold tracking-tight mb-8 leading-[1.1] font-serif">${t.hero.title}</h1>
+                        <p class="text-lg lg:text-2xl text-slate-200 mb-12 font-light max-w-2xl">${t.hero.desc}</p>
+                        <div class="flex flex-col sm:flex-row gap-5">
+                            <button onclick="scrollToSection('contact')" class="px-8 py-4 rounded-xl text-primary bg-white hover:bg-slate-100 font-bold text-lg shadow-xl transition-transform active:scale-95">${t.hero.cta1}</button>
+                            <button onclick="scrollToSection('services')" class="px-8 py-4 border-2 border-white/30 rounded-xl text-white hover:bg-white/10 font-semibold text-lg backdrop-blur-sm transition-transform active:scale-95">${t.hero.cta2}</button>
                         </div>
                     </div>
                 </div>
-
-                <!-- Scroll Indicator -->
-                <div class="scroll-indicator">
-                    <div class="mouse">
-                        <div class="wheel"></div>
-                    </div>
-                </div>
+                <div class="scroll-indicator"><div class="mouse"><div class="wheel"></div></div></div>
             </section>
 
-            <!-- ABOUT -->
             <section id="about" class="py-24 bg-white relative overflow-hidden">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                         <div>
-                            <h2 class="text-4xl lg:text-5xl font-bold text-primary mb-6 font-serif leading-tight">${t.about.title}</h2>
-                            <div class="w-20 h-1.5 bg-accent mb-8 rounded-full"></div>
-                            <p class="text-lg text-slate-600 mb-6 leading-relaxed">${t.about.p1}</p>
-                            <p class="text-lg text-slate-600 mb-10 leading-relaxed">${t.about.p2}</p>
-                            <div class="flex items-center gap-5 p-6 bg-slate-50 rounded-2xl border border-slate-100 shadow-inner inline-flex">
-                                <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-xl font-serif font-bold shadow-md">OAK</div>
-                                <div>
-                                    <h4 class="text-lg font-bold text-primary">${t.about.founder}</h4>
-                                    <p class="text-sm text-slate-500 font-medium uppercase tracking-wide mt-1">${t.about.role}</p>
-                                </div>
+                            <h2 class="text-3xl lg:text-5xl font-bold text-primary mb-6 font-serif leading-tight">${t.about.title}</h2>
+                            <div class="w-16 h-1 bg-accent mb-8"></div>
+                            <p class="text-base lg:text-lg text-slate-600 mb-6 leading-relaxed">${t.about.p1}</p>
+                            <p class="text-base lg:text-lg text-slate-600 mb-8 leading-relaxed">${t.about.p2}</p>
+                            <div class="p-5 bg-slate-50 rounded-2xl border border-slate-100 shadow-inner flex items-center gap-4 inline-flex">
+                                <div class="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center font-bold text-xl shadow-md">OAK</div>
+                                <div><h4 class="font-bold text-primary">${t.about.founder}</h4><p class="text-xs text-slate-500 uppercase tracking-widest mt-1">${t.about.role}</p></div>
                             </div>
                         </div>
-                        <div class="relative flex justify-center items-center h-full">
-                            <div class="absolute inset-0 bg-slate-50 rounded-[3rem] transform rotate-3 -z-10 border border-slate-100"></div>
-                            <svg class="w-64 h-64 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="0.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                            </svg>
-                            <div class="absolute bg-white p-6 rounded-2xl shadow-xl bottom-10 left-10 flex items-center gap-4 border border-slate-50">
-                                <div class="text-accent"><svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
-                                <div><div class="font-bold text-primary">FIDIC / Eurocode</div><div class="text-xs text-slate-500 uppercase tracking-widest mt-1">Uluslararası Standart</div></div>
-                            </div>
+                        <div class="relative flex justify-center py-10 lg:py-0">
+                            <div class="absolute inset-0 bg-slate-50 rounded-3xl rotate-3 -z-10 border border-slate-100"></div>
+                            <svg class="w-48 h-48 lg:w-64 lg:h-64 text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="0.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- SERVICES -->
-            <section id="services" class="py-24 bg-slate-50 border-t border-slate-100 relative">
+            <section id="services" class="py-24 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 text-center mb-16">
+                    <h2 class="text-3xl lg:text-5xl font-bold text-primary mb-6 font-serif">${t.servicesTitle}</h2>
+                    <div class="w-20 h-1 bg-accent mx-auto"></div>
+                </div>
+                <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    ${t.services.map(s => `
+                        <div class="bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-2xl transition-all duration-300 group">
+                            <div class="w-16 h-16 bg-blue-50 rounded-2xl mb-6 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-colors">${icons[s.icon]}</div>
+                            <h3 class="text-xl font-bold text-primary mb-3">${s.title}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">${s.desc}</p>
+                        </div>`).join('')}
+                </div>
+            </section>
+
+            <section id="process" class="py-24 bg-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-1/2 h-full bg-slate-50 -skew-x-12 transform origin-top -z-10 hidden lg:block"></div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div class="text-center max-w-3xl mx-auto mb-16">
-                        <h2 class="text-4xl lg:text-5xl font-bold text-primary mb-6 font-serif">${t.servicesTitle}</h2>
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl lg:text-5xl font-bold text-primary mb-6 font-serif">${t.processTitle}</h2>
                         <div class="w-24 h-1.5 bg-accent mx-auto rounded-full"></div>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        ${t.services.map(s => `
-                            <div class="bg-white p-10 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
-                                <div class="w-20 h-20 bg-blue-50 rounded-2xl mb-8 flex items-center justify-center text-accent group-hover:scale-110 group-hover:bg-accent group-hover:text-white transition-all duration-300">
-                                    ${icons[s.icon]}
-                                </div>
-                                <h3 class="text-2xl font-bold text-primary mb-4">${s.title}</h3>
-                                <p class="text-slate-600 mb-8 leading-relaxed">${s.desc}</p>
-                                <a href="https://wa.me/${contactInfo.waLink}?text=${encodeURIComponent(s.title + ' projesi hakkında bilgi almak istiyorum.')}" target="_blank" class="text-accent font-bold hover:text-primary transition text-sm uppercase tracking-wider inline-flex items-center">
-                                    Projeyi Konuşalım <svg class="w-4 h-4 ms-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                                </a>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            </section>
-
-            <!-- PROCESS -->
-            <section id="process" class="py-24 bg-white relative">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-                    <h2 class="text-4xl lg:text-5xl font-bold text-primary mb-16 font-serif">${t.processTitle}</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
-                        <div class="hidden md:block absolute top-12 left-1/6 right-1/6 h-0.5 bg-slate-100 -z-10"></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                         ${t.process.map((p, i) => `
-                            <div class="flex flex-col items-center group">
-                                <div class="w-24 h-24 bg-white border-4 border-slate-50 text-slate-300 group-hover:border-accent group-hover:text-accent rounded-full flex items-center justify-center text-4xl font-black font-serif transition-all duration-300 shadow-sm mb-8 relative z-10">
-                                    0${i+1}
-                                </div>
-                                <h3 class="text-2xl font-bold text-primary mb-4">${p.title}</h3>
-                                <p class="text-slate-600 leading-relaxed max-w-xs">${p.desc}</p>
+                            <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:shadow-2xl transition-all duration-300 group relative overflow-hidden">
+                                <div class="absolute top-0 right-0 bg-slate-50 w-24 h-24 rounded-bl-[50px] -z-10 transition-colors group-hover:bg-blue-50"></div>
+                                <div class="text-5xl font-black text-slate-100 group-hover:text-accent/20 transition-colors mb-6 font-serif tracking-tighter">0${i+1}</div>
+                                <h3 class="text-xl lg:text-2xl font-bold text-primary mb-4 leading-tight">${p.title}</h3>
+                                <p class="text-slate-600 mb-6 text-sm leading-relaxed min-h-[60px]">${p.desc}</p>
+                                <ul class="space-y-3">
+                                    ${p.details.map(detail => `
+                                        <li class="flex items-center text-sm font-medium text-slate-700">
+                                            <svg class="w-4 h-4 text-accent mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                            ${detail}
+                                        </li>
+                                    `).join('')}
+                                </ul>
                             </div>
                         `).join('')}
                     </div>
                 </div>
             </section>
 
-            <!-- CONTACT -->
-            <section id="contact" class="py-24 bg-slate-50 border-t border-slate-100">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                        <div>
-                            <h2 class="text-4xl lg:text-5xl font-bold text-primary mb-6 font-serif">${t.contactTitle}</h2>
-                            <div class="w-24 h-1.5 bg-accent mb-12 rounded-full"></div>
-                            <div class="space-y-8">
-                                <div class="flex items-start p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition">
-                                    <div class="bg-slate-50 p-4 rounded-xl text-accent"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"></path></svg></div>
-                                    <div class="ms-5"><h4 class="text-lg font-bold text-primary mb-1">Adres</h4><p class="text-slate-600 leading-relaxed">${contactInfo.address}</p></div>
-                                </div>
-                                <div class="flex items-start p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition">
-                                    <div class="bg-slate-50 p-4 rounded-xl text-accent"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.896-1.596-5.48-4.18-7.076-7.076l1.293-.97c.362-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"></path></svg></div>
-                                    <div class="ms-5"><h4 class="text-lg font-bold text-primary mb-1">Telefon</h4><p><a href="tel:${contactInfo.phone.replace(/\s/g,'')}" class="text-slate-600 hover:text-accent font-medium">${contactInfo.phone}</a></p></div>
-                                </div>
-                                <div class="flex items-start p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition">
-                                    <div class="bg-slate-50 p-4 rounded-xl text-accent"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"></path></svg></div>
-                                    <div class="ms-5"><h4 class="text-lg font-bold text-primary mb-1">E-posta</h4><p><a href="mailto:${contactInfo.email}" class="text-slate-600 hover:text-accent font-medium">${contactInfo.email}</a></p></div>
-                                </div>
+            <section id="contact" class="py-24 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-3xl lg:text-5xl font-bold text-primary mb-6 font-serif">${t.contactTitle}</h2>
+                        <div class="w-20 h-1 bg-accent mb-12"></div>
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4 p-5 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                                <div class="text-accent bg-slate-50 p-3 rounded-xl"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+                                <div><h4 class="font-bold text-primary">Adres</h4><p class="text-sm text-slate-600 mt-1">${contactInfo.address}</p></div>
+                            </div>
+                            <div class="flex items-start gap-4 p-5 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                                <div class="text-accent bg-slate-50 p-3 rounded-xl"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div>
+                                <div><h4 class="font-bold text-primary">Telefon</h4><p class="text-sm text-slate-600 mt-1"><a href="tel:${contactInfo.phone.replace(/\s/g,'')}" class="hover:text-accent">${contactInfo.phone}</a></p></div>
                             </div>
                         </div>
-                        <div class="bg-primary p-12 rounded-[2.5rem] shadow-2xl flex flex-col justify-center items-center text-center relative overflow-hidden">
-                            <div class="absolute top-0 right-0 w-64 h-64 bg-accent rounded-full mix-blend-multiply filter blur-[80px] opacity-40"></div>
-                            <div class="w-24 h-24 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mb-8 relative z-10 backdrop-blur-md border border-green-500/30">
-                                <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                            </div>
-                            <h3 class="text-3xl font-bold text-white mb-4 relative z-10 font-serif">${t.nav.wa}</h3>
-                            <p class="text-slate-300 mb-10 relative z-10 text-lg">Uluslararası projeleriniz ve teknik şartnameleriniz için anında danışmanlık alın.</p>
-                            <a href="https://wa.me/${contactInfo.waLink}?text=${encodeURIComponent(t.waMsg)}" target="_blank" class="w-full flex justify-center px-8 py-5 rounded-2xl text-white bg-green-600 hover:bg-green-500 shadow-xl shadow-green-900/20 font-bold text-lg transition-all relative z-10">Mesaj Gönder</a>
-                        </div>
+                    </div>
+                    <div class="bg-primary p-8 lg:p-12 rounded-[2.5rem] shadow-2xl relative overflow-hidden text-center">
+                        <div class="absolute top-0 right-0 w-48 h-48 bg-accent rounded-full blur-[60px] opacity-30"></div>
+                        <h3 class="text-2xl lg:text-3xl font-bold text-white mb-6 relative z-10 font-serif">${t.nav.wa}</h3>
+                        <p class="text-slate-300 mb-10 relative z-10 text-base">Projeleriniz için teknik ve mali teklif alabilirsiniz.</p>
+                        <a href="https://wa.me/${contactInfo.waLink}?text=${encodeURIComponent(t.waMsg)}" target="_blank" class="block w-full py-5 rounded-2xl bg-green-600 hover:bg-green-500 text-white font-bold text-lg shadow-xl relative z-10 transition-transform active:scale-95">WhatsApp İle Bağlan</a>
                     </div>
                 </div>
             </section>
             `;
         }
 
+        function getReferencesHtml(t) {
+            const timelineData = referencesDB[currentLang];
+            
+            return `
+            <div class="fade-in pt-10">
+                <section class="bg-slate-900 py-16 text-center px-4">
+                    <h2 class="text-3xl font-bold text-white font-serif mb-8">${t.institutionsTitle}</h2>
+                    <div class="flex flex-wrap justify-center gap-4 max-w-5xl mx-auto">
+                        ${t.institutions.map(inst => `<span class="px-5 py-2 rounded-full bg-slate-800 text-slate-200 border border-slate-700 text-sm font-medium shadow-sm">${inst}</span>`).join('')}
+                    </div>
+                </section>
+
+                <section class="bg-slate-800 py-12 text-center px-4 border-t border-slate-700">
+                    <h2 class="text-2xl font-bold text-slate-300 font-serif mb-6">${t.softwareTitle}</h2>
+                    <div class="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
+                        ${t.software.map(soft => `<span class="px-4 py-1.5 rounded bg-slate-700 text-slate-300 text-xs tracking-wider">${soft}</span>`).join('')}
+                    </div>
+                </section>
+
+                <section class="py-20 bg-gray-50">
+                    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-16">
+                            <h1 class="text-4xl lg:text-5xl font-bold text-primary font-serif mb-6">${t.refsTitle}</h1>
+                            <div class="w-20 h-1 bg-accent mx-auto mb-6"></div>
+                            <p class="text-lg text-slate-600 max-w-2xl mx-auto">${t.refsDesc}</p>
+                        </div>
+                        
+                        <div class="relative timeline-container">
+                            ${timelineData.map((item, index) => {
+                                const isLeft = index % 2 === 0;
+                                return `
+                                <div class="mb-12 flex flex-col md:flex-row items-center w-full ${isLeft ? 'md:flex-row-reverse' : ''}">
+                                    <div class="w-full md:w-1/2 px-4 md:px-8">
+                                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-xl transition duration-300 relative group">
+                                            <div class="absolute top-6 ${isLeft ? '-left-3 md:-right-3 md:left-auto' : '-left-3'} w-6 h-6 bg-white border-4 border-accent rounded-full z-10"></div>
+                                            <span class="text-accent font-bold tracking-widest text-sm mb-2 block font-mono">${item.year}</span>
+                                            <h3 class="text-xl font-bold text-primary mb-3">${item.title}</h3>
+                                            <p class="text-slate-600 leading-relaxed text-sm">${item.desc}</p>
+                                        </div>
+                                    </div>
+                                    <div class="hidden md:block w-1/2"></div>
+                                </div>
+                                `;
+                            }).join('')}
+                        </div>
+                        
+                        <div class="text-center mt-20">
+                            <button onclick="navigateTo('home')" class="px-8 py-4 rounded-xl text-primary border-2 border-slate-300 hover:border-primary hover:bg-slate-100 font-bold transition-all inline-flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                                ${t.backHome}
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            `;
+        }
+
+        // 4. MAIN RENDER CONTROLLER
         function renderApp() {
             const t = i18n[currentLang];
+            if (!t) return;
             document.documentElement.lang = currentLang;
-            updateSEOAndJSONLD(t);
+            updateSEO(t);
 
-            const menuHtml = `
-                <button onclick="scrollToSection('hero')" class="text-sm font-medium text-slate-600 hover:text-accent transition">${t.nav.home}</button>
-                <button onclick="scrollToSection('about')" class="text-sm font-medium text-slate-600 hover:text-accent transition">${t.nav.about}</button>
-                <button onclick="scrollToSection('services')" class="text-sm font-medium text-slate-600 hover:text-accent transition">${t.nav.services}</button>
-                <button onclick="scrollToSection('process')" class="text-sm font-medium text-slate-600 hover:text-accent transition">${t.nav.process}</button>
-                <button onclick="scrollToSection('contact')" class="text-sm font-medium text-slate-600 hover:text-accent transition">${t.nav.contact}</button>
+            const navLinks = [
+                { id: 'about', k: 'about' }, 
+                { id: 'services', k: 'services' }, 
+                { id: 'process', k: 'process' }, 
+                { id: 'contact', k: 'contact' }
+            ];
+            
+            // Header
+            const desktopHtml = `
+                <button onclick="navigateTo('home')" class="p-2 text-slate-600 hover:text-accent">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                </button>
+                ${navLinks.map(l => `<button onclick="scrollToSection('${l.id}')" class="text-xs font-bold text-slate-500 hover:text-accent uppercase tracking-widest">${t.nav[l.k]}</button>`).join('')}
+                <button onclick="navigateTo('references')" class="text-xs font-bold ${currentPage === 'references' ? 'text-accent' : 'text-slate-500'} hover:text-accent uppercase tracking-widest">${t.nav.refs}</button>
                 
-                <div class="relative group cursor-pointer z-50">
-                    <button class="flex items-center text-sm font-bold text-slate-800 uppercase bg-slate-100 px-3 py-1.5 rounded-md hover:bg-slate-200 transition">
-                        ${currentLang} <svg class="w-4 h-4 ms-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <div class="relative group h-full flex items-center z-50">
+                    <button class="flex items-center text-xs font-black text-slate-800 uppercase bg-slate-100 px-4 py-2 rounded-lg hover:bg-slate-200 transition">
+                        ${currentLang} <svg class="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </button>
-                    <div class="absolute end-0 mt-2 w-24 bg-white rounded-md shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all border border-gray-100 flex flex-col py-1">
-                        ${['tr', 'en', 'de'].map(l => `<button onclick="setLanguage('${l}')" class="px-4 py-2 text-sm text-left uppercase hover:bg-gray-50 ${l===currentLang?'text-accent font-bold':'text-slate-600'}">${l}</button>`).join('')}
+                    <div class="absolute top-full right-0 mt-1 w-32 bg-white rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all border border-slate-100 py-1 flex flex-col">
+                        ${['tr', 'en', 'de'].map(l => `<button onclick="setLanguage('${l}')" class="px-5 py-3 text-left text-xs uppercase hover:bg-slate-50 ${l===currentLang?'font-black text-accent':'text-slate-600'}">${l}</button>`).join('')}
                     </div>
                 </div>
-                <a href="https://wa.me/${contactInfo.waLink}?text=${encodeURIComponent(t.waMsg)}" target="_blank" class="inline-flex items-center justify-center px-5 py-2.5 rounded-md text-white bg-green-600 hover:bg-green-700 shadow-sm transition text-sm font-medium">
-                    <svg class="w-5 h-5 me-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    ${t.nav.wa}
-                </a>
             `;
-            document.getElementById('desktop-menu').innerHTML = menuHtml;
+            document.getElementById('desktop-menu').innerHTML = desktopHtml;
 
+            // Mobile Menu
             document.getElementById('mobile-menu-container').innerHTML = `
-                <div class="px-4 pt-4 pb-6 space-y-2">
-                    <button onclick="scrollToSection('hero')" class="w-full text-left block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-gray-50">${t.nav.home}</button>
-                    <button onclick="scrollToSection('about')" class="w-full text-left block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-gray-50">${t.nav.about}</button>
-                    <button onclick="scrollToSection('services')" class="w-full text-left block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-gray-50">${t.nav.services}</button>
-                    <button onclick="scrollToSection('process')" class="w-full text-left block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-gray-50">${t.nav.process}</button>
-                    <button onclick="scrollToSection('contact')" class="w-full text-left block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-gray-50">${t.nav.contact}</button>
-                    <div class="flex gap-2 px-3 py-4 mt-2 border-t border-gray-200">
-                         ${['tr', 'en', 'de'].map(l => `<button onclick="setLanguage('${l}')" class="uppercase px-3 py-2 rounded-md ${l===currentLang?'bg-accent text-white':'bg-gray-100 text-slate-600'}">${l}</button>`).join('')}
+                <div class="p-6 space-y-4">
+                    <button onclick="navigateTo('home');" class="w-full text-left font-bold py-3 border-b border-slate-50">${t.nav.home}</button>
+                    ${navLinks.map(l => `<button onclick="scrollToSection('${l.id}')" class="w-full text-left font-bold py-3 border-b border-slate-50 text-slate-700">${t.nav[l.k]}</button>`).join('')}
+                    <button onclick="navigateTo('references');" class="w-full text-left font-bold py-3 border-b border-slate-50 text-slate-700">${t.nav.refs}</button>
+                    <div class="flex gap-4 pt-4">
+                        ${['tr', 'en', 'de'].map(l => `<button onclick="setLanguage('${l}')" class="w-10 h-10 rounded-full font-bold uppercase transition ${l===currentLang?'bg-accent text-white':'bg-slate-100 text-slate-400'}">${l}</button>`).join('')}
                     </div>
                 </div>
             `;
 
+            // Footer
             document.getElementById('footer-desc').innerText = t.footerDesc;
-            document.getElementById('footer-menu-title').innerText = t.nav.home; 
             document.getElementById('footer-links').innerHTML = `
-                <li><button onclick="scrollToSection('about')" class="text-sm hover:text-white transition">${t.nav.about}</button></li>
-                <li><button onclick="scrollToSection('services')" class="text-sm hover:text-white transition">${t.nav.services}</button></li>
-                <li><button onclick="openFaq()" class="text-sm hover:text-white transition font-bold text-accent">${t.nav.faq}</button></li>
+                <li><button onclick="navigateTo('home')" class="text-xs hover:text-white transition uppercase tracking-widest">${t.nav.home}</button></li>
+                <li><button onclick="navigateTo('references')" class="text-xs hover:text-white transition uppercase tracking-widest">${t.nav.refs}</button></li>
+                <li><button onclick="openFaq()" class="text-xs hover:text-white font-bold text-accent tracking-[0.2em] uppercase">SSS</button></li>
             `;
             document.getElementById('footer-langs').innerHTML = ['tr', 'en', 'de'].map(l => 
-                `<button onclick="setLanguage('${l}')" class="hover:text-white uppercase ${l===currentLang?'text-white font-bold':'text-slate-400'}">${l}</button>`
+                `<button onclick="setLanguage('${l}')" class="hover:text-white uppercase transition font-bold ${l===currentLang?'text-white':'text-slate-500'}">${l}</button>`
             ).join('');
-            
-            document.getElementById('wa-float').href = `https://wa.me/${contactInfo.waLink}?text=${encodeURIComponent(t.waMsg)}`;
 
+            // Set Content Body
             const root = document.getElementById('app-root');
-            root.innerHTML = getLandingPageHtml(t);
+            if(currentPage === 'references') {
+                root.innerHTML = getReferencesHtml(t);
+            } else {
+                root.innerHTML = getLandingPageHtml(t);
+            }
         }
 
+        // 5. INITIALIZATION
         function initApp() {
-            const hash = window.location.hash.replace('#', ''); 
-            if (['tr', 'en', 'de'].includes(hash)) {
-                currentLang = hash;
-            } else {
-                window.location.hash = currentLang;
-            }
-            
-            window.addEventListener('hashchange', () => {
-                const newHash = window.location.hash.replace('#', '');
-                if (['tr', 'en', 'de'].includes(newHash) && newHash !== currentLang) {
-                    currentLang = newHash;
-                    renderApp();
-                }
-            });
             renderApp();
 
-            // Setup Real-time Parallax
             window.addEventListener('scroll', () => {
-                const scrolled = window.pageYOffset;
                 const bg = document.getElementById('hero-parallax-bg');
-                if(bg) {
-                    bg.style.transform = `translateY(${scrolled * 0.4}px)`;
+                if(bg && window.innerWidth > 1024) {
+                    bg.style.transform = `translate3d(0, ${window.pageYOffset * 0.4}px, 0)`;
                 }
             });
         }
 
-        function setLanguage(lang) {
-            window.location.hash = lang;
-        }
-
-        // 4. EVENT LISTENERS
         document.addEventListener('DOMContentLoaded', () => {
             initApp();
             document.getElementById('mobile-menu-btn').addEventListener('click', () => {
                 document.getElementById('mobile-menu-container').classList.toggle('hidden');
             });
+            document.getElementById('faq-search-input')?.addEventListener('input', (e) => renderFaqList(e.target.value));
         });
     </script>
 </body>
